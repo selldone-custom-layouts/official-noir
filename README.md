@@ -48,8 +48,7 @@ Everything is read live from the shop: its title (drawn as the wordmark), collec
 
 | # | Section | Variant | What it shows |
 | --- | --- | --- | --- |
-| 1 | `hero` | `split` | The shop's name and line on the left; the counter photo bleeding to the right edge of the frame, a framed inset across the seam with the best seller, the three most-ordered collections set large on the photo's dark corner (from Pralino). |
-| 2 | `journal` | `photo` | The four newest posts beside a tall photo with the big word 'Journal' (from Pralino; best last). |
+| 1 | `nr-home` | `full` | Noir: the hero on the grid, capabilities, services, case studies, studio band, process, stack, journal and the call to action (components/ly/noir/NrHome.vue). |
 
 A section the shop has no data for hides itself; tint bands alternate with white.
 
@@ -76,15 +75,15 @@ Not released yet. Before the first upload: `scripts/release.sh` step 5b (the pro
 
 | Slot | File | Size | In the build |
 | --- | --- | --- | --- |
-| band | `skins/noir/photos/band.webp` | 2400 × 1100 | no: the designed fallback shows |
-| studio | `skins/noir/photos/studio.webp` | 2400 × 1000 | no: the designed fallback shows |
-| contact | `skins/noir/photos/contact.webp` | 1200 × 900 | no: the designed fallback shows |
-| empty | `skins/noir/photos/empty.webp` | 1200 × 900 | no: the designed fallback shows |
-| work-1 | `skins/noir/photos/work-1.webp` | 1200 × 900 | no: the designed fallback shows |
-| work-2 | `skins/noir/photos/work-2.webp` | 1200 × 900 | no: the designed fallback shows |
-| work-3 | `skins/noir/photos/work-3.webp` | 1200 × 900 | no: the designed fallback shows |
-| work-4 | `skins/noir/photos/work-4.webp` | 1200 × 900 | no: the designed fallback shows |
-| each collection | `skins/noir/photos/col-<slug of its title>.webp` | 1200 × 900 | 0 file(s); a collection without one shows its best sellers on a plate |
+| about | `skins/noir/photos/about.webp` | 1600 × 1000 | yes |
+| band | `skins/noir/photos/band.webp` | 2400 × 1100 | yes |
+| contact | `skins/noir/photos/contact.webp` | 1200 × 900 | yes |
+| empty | `skins/noir/photos/empty.webp` | 1200 × 900 | yes |
+| work-1 | `skins/noir/photos/work-1.webp` | 1200 × 900 | yes |
+| work-2 | `skins/noir/photos/work-2.webp` | 1200 × 900 | yes |
+| work-3 | `skins/noir/photos/work-3.webp` | 1200 × 900 | yes |
+| work-4 | `skins/noir/photos/work-4.webp` | 1200 × 900 | yes |
+| each collection | `skins/noir/photos/col-<slug of its title>.webp` | 1200 × 900 | 6 file(s); a collection without one shows its best sellers on a plate |
 
 ## Use it on your shop
 

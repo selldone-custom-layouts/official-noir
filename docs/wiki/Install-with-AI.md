@@ -71,7 +71,7 @@ Then:
    skins/noir/photos/col-<slug of its title>.webp (names in components/ly/pr-photos.ts
    and docs/wiki/Customize.md); a slot without its file shows its designed fallback. The 14
    photos in the repository were made for Webino: the eight slot photos, and six collection
-   photos (none yet). Remove the six
+   photos (`col-apis-and-integrations`, `col-care-and-growth`, `col-e-commerce`, `col-saas-and-mvp`, `col-web-design`, `col-web-development`). Remove the six
    col-*.webp unless my collections have the same names and I want those photos. Ask
    me whether to keep, replace or remove the eight slot photos. Add only photos I give you,
    with the exact names and sizes.

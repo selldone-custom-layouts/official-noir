@@ -100,7 +100,13 @@ export default {
     /* The step pills' icons and states as the mockup draws them. */
     pr_steps(this: any) {
       const icons: Record<string, string> = { bag: "bag", details: "user", delivery: "bike", payment: "cash" };
-      return this.nx_steps.map((s: any) => ({ ...s, icon: icons[s.key], state: s.state === "todo" ? "next" : s.state }));
+      /* Noir: a services cart is never delivered; its address step (when the shop asks for one) reads "Address" */
+      return this.nx_steps.map((s: any) => ({
+        ...s,
+        icon: this.isService && s.key === "delivery" ? "pin" : icons[s.key],
+        label: this.isService && s.key === "delivery" ? t("nr.co.address", "Address") : s.label,
+        state: s.state === "todo" ? "next" : s.state,
+      }));
     },
     /* "Often added": six best sellers not in the bag, from other collections first. */
     pr_often(this: any): any[] {

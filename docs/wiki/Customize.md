@@ -54,7 +54,7 @@ The repository's 14 photos (the eight slots and six collection photos) were made
 | The footer's texture | `footer.webp` | 2400 × 900 | the plain family dark |
 | Each collection's photo | `col-<slug>.webp` | 1400 × 1050 | its best sellers on a plate |
 
-`<slug>` is made from the collection's title: lower case, `&` as "and", every other run of signs a hyphen ("Board & Card Games" → `board-and-card-games`). The collection's address name in Selldone is tried too. The repository ships the skin's collection photos (none yet); a collection whose title and address name match none of them shows its plate. To add a photo:
+`<slug>` is made from the collection's title: lower case, `&` as "and", every other run of signs a hyphen ("Board & Card Games" → `board-and-card-games`). The collection's address name in Selldone is tried too. The repository ships the skin's collection photos (`col-apis-and-integrations`, `col-care-and-growth`, `col-e-commerce`, `col-saas-and-mvp`, `col-web-design`, `col-web-development`); a collection whose title and address name match none of them shows its plate. To add a photo:
 
 1. Make it at the exact size, as WebP, with the exact name. No words, logos, price tags or people on it, and no product cut by the edge. Where the Layout's words sit over the photo (the hero's dark corner, the offer card's foot, the journal's word), leave that part calm and plain.
 2. Put it in `skins/noir/photos/`. `components/ly/pr-photos.ts` lists the files that exist at build time, so nothing else changes.

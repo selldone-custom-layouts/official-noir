@@ -208,7 +208,7 @@
     </section>
 
     <!-- A collection ends with the strip: the courier, the collection's photo, pickup. -->
-    <ly-strip v-if="kind === 'category' && cat" :cat="cat" />
+    <!-- Noir: no delivery strip (services are never delivered; the way to pay shows on the service page and the cart) -->
   </div>
 </template>
 

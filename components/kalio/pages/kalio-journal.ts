@@ -102,7 +102,10 @@ export function postRoute(article: any) {
  *  another shop's folder (molino's four posts are shop 839's). The page then
  *  says it is sample text, as the owner asked. */
 export function isDemoPost(article: any, shop: any): boolean {
-  const match = /\/shops\/(\d+)\//.exec(String(article?.image || ""));
+  const image = String(article?.image || "");
+  /* Selldone's shared demo pictures sit outside any shop's folder (/app/article/images/…; Webino, 3 Dec 2026) */
+  if (/\/app\/article\/images\//.test(image)) return true;
+  const match = /\/shops\/(\d+)\//.exec(image);
   return !!match && !!shop?.id && Number(match[1]) !== Number(shop.id);
 }
 

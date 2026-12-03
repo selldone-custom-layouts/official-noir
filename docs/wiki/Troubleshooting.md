@@ -67,7 +67,7 @@ That is the slot's designed fallback: the Layout has no file for it. Add `skins/
 
 ## A collection shows a photo that is not mine
 
-The repository ships the skin's collection photos (none yet in `skins/noir/photos/`). A collection of yours whose title (or address name) makes the same slug picks one up. Replace the file with your own photo, or delete it (the collection then shows its best sellers on a plate), and release a new version. The same goes for the eight slot photos: they were made for Webino, and you can replace or delete any of them.
+The repository ships the skin's collection photos (`col-apis-and-integrations`, `col-care-and-growth`, `col-e-commerce`, `col-saas-and-mvp`, `col-web-design`, `col-web-development` in `skins/noir/photos/`). A collection of yours whose title (or address name) makes the same slug picks one up. Replace the file with your own photo, or delete it (the collection then shows its best sellers on a plate), and release a new version. The same goes for the eight slot photos: they were made for Webino, and you can replace or delete any of them.
 
 ## A home section is missing
 

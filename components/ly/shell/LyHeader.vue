@@ -26,32 +26,7 @@
   <div v-if="!$store.getters.getIsNative" class="ly ly-hdrwrap">
     <a class="skip" href="#main" @click.prevent="skip">{{ t("ly.hdr.skip", "Skip to content") }}</a>
 
-    <div class="topbar">
-      <div class="wrap tb-in">
-        <ul v-if="facts.ready" :aria-label="t('ly.hdr.facts', 'Shop facts')" class="tb-l">
-          <li v-if="openLine">{{ openLine }}</li>
-          <li v-if="payWord">{{ payWord }}</li>
-          <li v-if="facts.pickup && street">{{ t("ly.hdr.pickupAt", "Pickup at {street}", { street }) }}</li>
-        </ul>
-        <ul :aria-label="t('ly.hdr.contact', 'Contact')" class="tb-r">
-          <li v-if="regionOn" class="tb-rg">
-            <button
-              :key="regionKey"
-              :aria-expanded="is('rgp') ? 'true' : 'false'"
-              :aria-label="t('ly.hdr.regionAria', 'Language and currency: {value}', { value: regionShort })"
-              aria-controls="rgp"
-              class="rg-pill rs-pick__btn"
-              type="button"
-              @click="toggle('rgp', $event)"
-            >
-              <ly-icon name="globe" /><span dir="ltr">{{ regionShort }}</span><ly-icon cls="chev" name="down" />
-            </button>
-          </li>
-          <li v-if="facts.ready && facts.phone" class="tb-tel"><a :href="tel" dir="ltr">{{ facts.phone }}</a></li>
-          <li v-if="facts.ready && facts.email" class="tb-mail"><a :href="'mailto:' + facts.email">{{ facts.email }}</a></li>
-        </ul>
-      </div>
-    </div>
+    <!-- Noir: no top bar (the mockup has none); the language & currency pill sits in the header's tools. -->
 
     <header id="hdr" class="hdr">
       <div class="wrap hdr-in">
@@ -112,6 +87,18 @@
         <ly-logo />
 
         <div class="tools">
+          <button
+            v-if="regionOn"
+            :key="regionKey"
+            :aria-expanded="is('rgp') ? 'true' : 'false'"
+            :aria-label="t('ly.hdr.regionAria', 'Language and currency: {value}', { value: regionShort })"
+            aria-controls="rgp"
+            class="rg-pill rs-pick__btn nr-rg"
+            type="button"
+            @click="toggle('rgp', $event)"
+          >
+            <ly-icon name="globe" /><span dir="ltr">{{ regionShort }}</span><ly-icon cls="chev" name="down" />
+          </button>
           <button :aria-expanded="is('srch') ? 'true' : 'false'" :aria-label="t('ly.hdr.search', 'Search')" aria-controls="srch" class="ibtn" type="button" @click="toggle('srch', $event)">
             <ly-icon name="search" />
           </button>
@@ -126,7 +113,7 @@
           >
             <ly-icon name="bag" /><span v-if="units" class="count">{{ units > 99 ? "99+" : units }}</span>
           </button>
-          <a :href="orderHref" class="btn sm alt order" @click.prevent="orderNow">{{ t("ly.hdr.orderNow", "Order now") }}</a>
+          <router-link :to="contactTo" class="btn sm alt order">{{ t("ly.hdr.orderNow", "Order now") }}</router-link>
         </div>
       </div>
 

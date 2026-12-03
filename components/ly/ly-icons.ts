@@ -62,48 +62,26 @@ export const ICONS: Record<string, string> = {
 };
 
 export const ART: Record<string, string> = {
-  croissant:
-    '<path d="M10 80c2-14 13-24 25-27 6-12 16-19 25-19s19 7 25 19c12 3 23 13 25 27-6 4-14 4-20-2-2 8-8 12-14 12-4 6-10 9-16 9s-12-3-16-9c-6 0-12-4-14-12-6 6-14 6-20 2z"/>' +
-    '<path d="M35 53c5 8 7 18 5 28M60 34c2 12 2 31 0 47M85 53c-5 8-7 18-5 28"/>' +
-    '<path d="M24 66c3 2 6 3 9 3M96 66c-3 2-6 3-9 3"/>',
-  macaron:
-    '<path d="M18 49c0-14 19-24 42-24s42 10 42 24c0 6-19 10-42 10S18 55 18 49z"/>' +
-    '<path d="M20 59c4 4 6 4 8 0s6-4 8 0 6 4 8 0 6-4 8 0 6 4 8 0 6-4 8 0 6 4 8 0 6-4 8 0 6 4 8 0 6-4 8 0"/>' +
-    '<path d="M18 69c0 14 19 24 42 24s42-10 42-24c0-4-19-8-42-8s-42 4-42 8z"/>' +
-    '<path d="M34 38c6-4 14-6 22-6"/>',
-  cupcake:
-    '<path d="M32 66h56l-7 36H39z"/>' +
-    '<path d="M46 66l2 36M60 66v36M74 66l-2 36"/>' +
-    '<path d="M28 66c-7-2-8-12-1-15-3-9 6-16 14-13 1-10 13-14 20-8 7-7 20-2 20 8 9-3 17 5 13 14 7 4 5 13-2 14z"/>' +
-    '<path d="M44 46c6-4 14-4 20 0M52 35c4-3 10-3 14 0"/>' +
-    '<circle cx="62" cy="21" r="5"/><path d="M63 16c1-5 5-8 10-8"/>',
-  cake:
-    '<path d="M22 62c0-8 17-13 38-13s38 5 38 13v30c0 7-17 12-38 12s-38-5-38-12z"/>' +
-    '<path d="M22 70c3 6 7 6 9 0 2 8 8 8 10 1 3 7 9 7 11 0 3 6 9 6 11-1 2 7 8 7 11 1 3 6 8 5 10-1 2 6 7 6 9 0"/>' +
-    '<path d="M22 84c17 6 59 6 76 0"/>' +
-    '<circle cx="46" cy="43" r="5"/><circle cx="74" cy="43" r="5"/><path d="M47 38c1-5 4-8 8-9M75 38c1-5 4-8 8-9"/>' +
-    '<path d="M14 104h92"/>',
-  tart:
-    '<path d="M14 62c0-9 21-16 46-16s46 7 46 16-21 16-46 16-46-7-46-16z"/>' +
-    '<path d="M14 62v9c0 9 21 16 46 16s46-7 46-16v-9"/>' +
-    '<path d="M22 72v6M32 76v6M44 78v7M56 79v7M68 79v7M80 77v7M92 74v6M100 70v5"/>' +
-    '<circle cx="44" cy="60" r="6"/><circle cx="60" cy="56" r="6"/><circle cx="76" cy="60" r="6"/><circle cx="60" cy="67" r="4"/>',
-  cookie:
-    '<path d="M60 22c22 0 38 16 38 38S82 98 60 98 22 82 22 60c0-8 3-16 8-22 2 4 7 6 11 4-2-6 1-12 6-14 2-4 7-6 13-6z"/>' +
-    '<path d="M48 50l4 3M70 44l3 4M77 68l4 2M52 77l3 4M38 64l3 3M63 62l2 4M84 52l2 3"/>',
-  whisk:
-    '<path d="M60 12v30"/><path d="M56 12h8"/>' +
-    '<path d="M60 42c-16 10-22 30-14 48 5 10 23 10 28 0 8-18 2-38-14-48z"/>' +
-    '<path d="M60 42c-7 12-9 30-5 50M60 42c7 12 9 30 5 50M60 42v52"/>',
+  /* Noir: web and studio drawings under the base's names (120 × 120, strokes only) */
+  croissant: /* a browser window */
+    '<rect x="14" y="22" width="92" height="72" rx="8"/><path d="M14 38h92"/><circle cx="25" cy="30" r="2.5"/><circle cx="34" cy="30" r="2.5"/><circle cx="43" cy="30" r="2.5"/>' +
+    '<path d="M26 52h40M26 62h28M26 74h52"/><rect x="74" y="48" width="20" height="18" rx="3"/>',
+  macaron: /* code brackets */
+    '<path d="M44 34 20 60l24 26M76 34l24 26-24 26M68 26 52 94"/>',
+  cupcake: /* a cursor over a frame */
+    '<rect x="16" y="18" width="70" height="56" rx="8"/><path d="M16 34h70"/><path d="m62 54 40 14-16 6-6 16z"/>',
+  cake: /* a layout grid */
+    '<rect x="16" y="16" width="88" height="88" rx="8"/><path d="M16 44h88M52 44v60M52 74h52"/>',
+  tart: /* a rocket */
+    '<path d="M60 14c14 10 20 26 20 44l-8 18H48l-8-18c0-18 6-34 20-44z"/><circle cx="60" cy="46" r="7"/><path d="M40 62 28 76l12 4M80 62l12 14-12 4M52 84l8 18 8-18"/>',
+  cookie: /* a chart */
+    '<path d="M18 18v84h86"/><path d="m30 82 20-22 16 12 30-36"/><path d="M84 36h12v12"/>',
+  whisk: /* a terminal */
+    '<rect x="14" y="24" width="92" height="72" rx="8"/><path d="m30 48 14 12-14 12M52 74h24"/>',
   clock:
-    '<circle cx="60" cy="66" r="34"/><circle cx="60" cy="66" r="27"/>' +
-    '<path d="M60 48v18l12 8M53 26h14M60 26v6M84 38l5-5"/>',
-  cash:
-    '<rect x="12" y="38" width="78" height="44" rx="4"/><circle cx="51" cy="60" r="11"/>' +
-    '<path d="M22 48v24M80 48v24"/>' +
-    '<circle cx="94" cy="84" r="15"/><circle cx="94" cy="84" r="9"/>',
-  awning:
-    '<path d="M18 46 26 24h68l8 22z"/>' +
-    '<path d="M18 46c0 6 4 10 10 10s10-4 10-10c0 6 4 10 11 10s11-4 11-10c0 6 4 10 11 10s11-4 11-10c0 6 4 10 10 10s10-4 10-10"/>' +
-    '<path d="M26 56v42h68V56M50 98V74h20v24M40 24l-5 22M60 24v22M80 24l5 22M16 98h88"/>',
+    '<circle cx="60" cy="60" r="40"/><path d="M60 36v24l16 10"/>',
+  cash: /* a card */
+    '<rect x="14" y="30" width="92" height="60" rx="8"/><path d="M14 48h92M28 74h20"/>',
+  awning: /* a laptop */
+    '<rect x="24" y="26" width="72" height="50" rx="6"/><path d="M12 86h96l-6 8H18z"/>',
 };

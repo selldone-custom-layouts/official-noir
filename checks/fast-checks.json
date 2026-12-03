@@ -61,11 +61,11 @@
   "pages": {
     "404": "/no-such-page",
     "home": "/",
-    "category": "#cat",
+    "category": "/web-design-category",
     "deals": "/?filter={\"only_has_discount\":true}",
     "search": "/?search=design",
-    "product": "",
-    "compare": "",
+    "product": "/product/745556",
+    "compare": "/comparison?list=p745556_p745557_p745558",
     "blog": "/blog",
     "article": "/blog",
     "about": "/about-us",
@@ -79,19 +79,14 @@
   },
   "home_sections": [
     {
-      "section": "hero",
-      "variant": "split",
+      "section": "nr-home",
+      "variant": "full",
       "band": false
-    },
-    {
-      "section": "journal",
-      "variant": "photo",
-      "band": true
     }
   ],
   "photo_slots": [
+    "about",
     "band",
-    "studio",
     "contact",
     "empty",
     "work-1",
@@ -99,5 +94,20 @@
     "work-3",
     "work-4"
   ],
-  "photos": []
+  "photos": [
+    "about.webp",
+    "band.webp",
+    "col-apis-and-integrations.webp",
+    "col-care-and-growth.webp",
+    "col-e-commerce.webp",
+    "col-saas-and-mvp.webp",
+    "col-web-design.webp",
+    "col-web-development.webp",
+    "contact.webp",
+    "empty.webp",
+    "work-1.webp",
+    "work-2.webp",
+    "work-3.webp",
+    "work-4.webp"
+  ]
 }

@@ -59,7 +59,7 @@
           <p v-if="sum.save > 0">
             <span>{{ saveLabel }}</span><span class="money">−{{ money(sum.save, sum.currency) }}</span>
           </p>
-          <p>
+          <p v-if="basket && basket.type !== 'SERVICE'">
             <template v-if="freeWay"
               ><span>{{ t("ly.bag.deliveryOf", "Delivery · {way}", { way: freeWay }) }}</span><span>{{ t("ly.bag.free", "Free") }}</span></template
             >
@@ -127,7 +127,7 @@ export default {
       return payName(shopFacts(this.shop).gateway);
     },
     basket() {
-      return this.getBaskets().find((b) => b?.type === "PHYSICAL") || this.getBaskets().find((b) => b?.items?.length) || null;
+      return this.getBaskets().find((b) => b?.type === "PHYSICAL" && b?.items?.length) || this.getBaskets().find((b) => b?.items?.length) || null;
     },
     lines() {
       return (this.basket?.items || []).filter((it) => shownCount(it.product || { id: it.product_id }, it) > 0);
@@ -179,7 +179,8 @@ export default {
       return picks;
     },
     bagTo() {
-      return { name: window.$storefront.routes.BASKET_PAGE, params: { type: "PHYSICAL" } };
+      /* the basket's own type: a services-only cart is Selldone's SERVICE basket (no delivery step) */
+      return { name: window.$storefront.routes.BASKET_PAGE, params: { type: this.basket?.type || "PHYSICAL" } };
     },
     checkoutTo() {
       return { ...this.bagTo, query: { step: "checkout" } };

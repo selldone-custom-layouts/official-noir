@@ -11,47 +11,39 @@
   shop with custom footer code keeps Selldone's footer (StorefrontLayout).
 -->
 <template>
+  <!-- Noir's footer (mockups/design-a-noir.html footer): the wordmark with the shop's own line, Studio, Services (the
+       live categories) and Contact columns, the shop's name set huge and faint, then the Theme row (the owner's rule:
+       in the footer, only on the showcase shop) and the legal row with Selldone's cookie settings and credit. -->
   <div class="ly ly-ftrwrap">
-    <footer class="ftr">
-      <ly-photo aria-hidden="true" art="croissant" class="ftr-tex" deep name="footer">
-        <template #fallback><span aria-hidden="true" class="ph-art"></span></template>
-      </ly-photo>
-      <div class="wrap ftr-in">
-        <div class="ftr-brand">
-          <span class="ftr-wm"><bdi>{{ shopName }}</bdi></span>
-          <p class="ftr-line">{{ line }}</p>
+    <footer class="ftr nr-ftr">
+      <div class="wrap nr-fgrid">
+        <div class="nr-fbrand">
+          <ly-logo />
+          <p data-shop-text>{{ lead }}</p>
         </div>
-        <div v-if="facts.ready && (facts.address || openLine)" class="ftr-col">
-          <h3>{{ t("ly.ftr.visit", "Visit") }}</h3>
-          <p v-if="addressLines.length">
+        <div class="nr-fcol">
+          <h3>{{ t("nr.ftr.studio", "Studio") }}</h3>
+          <router-link :to="{ name: r.SHOP_PROFILE_PAGE_ABOUT_US }">{{ t("ly.ftr.about", "About") }}</router-link>
+          <router-link :to="blogTo">{{ t("ly.ftr.journal", "Journal") }}</router-link>
+          <router-link :to="faqTo">{{ t("ly.ftr.faq", "FAQ") }}</router-link>
+          <router-link :to="{ name: r.SHOP_CONTACT_US }">{{ t("ly.ftr.contactPage", "Contact") }}</router-link>
+        </div>
+        <div v-if="cats.length" class="nr-fcol">
+          <h3>{{ t("ly.ftr.shop", "Services") }}</h3>
+          <router-link v-for="c in cats.slice(0, 8)" :key="c.id" :to="catTo(c)"><bdi>{{ catTitle(c) }}</bdi></router-link>
+        </div>
+        <div v-if="facts.ready && (facts.email || facts.phone || addressLines.length)" class="nr-fcol">
+          <h3>{{ t("ly.ftr.contact", "Contact") }}</h3>
+          <a v-if="facts.ready && facts.email" :href="'mailto:' + facts.email">{{ facts.email }}</a>
+          <a v-if="facts.ready && facts.phone" :href="'tel:' + facts.phone.replace(/[^\d+]/g, '')" dir="ltr">{{ facts.phone }}</a>
+          <p v-if="addressLines.length" class="nr-faddr">
             <template v-for="(l, i) in addressLines" :key="i"><bdi>{{ l }}</bdi><br v-if="i < addressLines.length - 1" /></template>
           </p>
-          <p v-if="openLine" class="ftr-h">{{ openLine }}</p>
-        </div>
-        <div v-if="cats.length" class="ftr-col">
-          <h3>{{ t("ly.ftr.shop", "Shop") }}</h3>
-          <ul class="ftr-l">
-            <li v-for="c in cats.slice(0, 8)" :key="c.id">
-              <router-link :to="catTo(c)"><bdi>{{ catTitle(c) }}</bdi></router-link>
-            </li>
-          </ul>
-        </div>
-        <div v-if="facts.ready && (facts.email || facts.phone)" class="ftr-col">
-          <h3>{{ t("ly.ftr.contact", "Contact") }}</h3>
-          <p v-if="facts.email">
-            <a :href="'mailto:' + facts.email">{{ facts.email }}</a>
-          </p>
-          <a v-if="facts.phone" :href="'tel:' + facts.phone.replace(/[^\d+]/g, '')" class="ftr-phone" dir="ltr">{{ facts.phone }}</a>
-          <ul class="ftr-l sm">
-            <li><router-link :to="blogTo">{{ t("ly.ftr.journal", "Journal") }}</router-link></li>
-            <li><router-link :to="{ name: r.SHOP_PROFILE_PAGE_ABOUT_US }">{{ t("ly.ftr.about", "About") }}</router-link></li>
-            <li><router-link :to="{ name: r.SHOP_CONTACT_US }">{{ t("ly.ftr.contactPage", "Contact") }}</router-link></li>
-          </ul>
+          <s-storefront-social-buttons class="ly-social"></s-storefront-social-buttons>
         </div>
       </div>
+      <div aria-hidden="true" class="wrap nr-bigword"><bdi>{{ shopName }}</bdi></div>
 
-      <!-- The theme switcher (the owner, 10 November 2026: in the footer on
-           every Layout), only on the Layout's showcase shop. -->
       <div v-if="theme.enabled" class="dts-row">
         <div class="wrap dts-in"><theme-switcher-row /></div>
       </div>
@@ -61,11 +53,9 @@
           <nav :aria-label="t('ly.ftr.legal', 'Legal')">
             <router-link :to="{ name: r.SHOP_PROFILE_PAGE_PRIVACY }">{{ t("ly.ftr.privacy", "Privacy") }}</router-link>
             <router-link :to="{ name: r.SHOP_PROFILE_PAGE_TERMS }">{{ t("ly.ftr.terms", "Terms") }}</router-link>
-            <router-link :to="faqTo">{{ t("ly.ftr.faq", "FAQ") }}</router-link>
             <s-footer-section-gdpr class="ly-gdpr"></s-footer-section-gdpr>
           </nav>
           <div class="fb-end">
-            <s-storefront-social-buttons class="ly-social"></s-storefront-social-buttons>
             <span>© {{ year }} <bdi>{{ shopName }}</bdi><template v-if="facts.city"> · <bdi>{{ facts.city }}</bdi></template></span>
             <s-footer-section-selldone class="ly-made"></s-footer-section-selldone>
           </div>
@@ -77,6 +67,7 @@
 
 <script>
 import LyPhoto from "../LyPhoto.vue";
+import LyLogo from "../LyLogo.vue";
 import ThemeSwitcherRow from "../../theme-switcher/ThemeSwitcherRow.vue";
 import { themeState } from "../../theme-switcher/theme-switcher";
 import SStorefrontSocialButtons from "@selldone/components-vue/storefront/social/SStorefrontSocialButtons.vue";
@@ -91,7 +82,7 @@ const US = { California: "CA", "New York": "NY", Texas: "TX", Washington: "WA", 
 
 export default {
   name: "LyFooter",
-  components: { LyPhoto, ThemeSwitcherRow, SStorefrontSocialButtons, SFooterSectionGdpr, SFooterSectionSelldone },
+  components: { LyLogo, LyPhoto, ThemeSwitcherRow, SStorefrontSocialButtons, SFooterSectionGdpr, SFooterSectionSelldone },
   data: () => ({ theme: themeState, ly }),
   computed: {
     shop() {
@@ -139,6 +130,10 @@ export default {
     },
     openLine() {
       return openLineOf(this.facts);
+    },
+    lead() {
+      const d = String(this.shop?.description || "").trim();
+      return d || this.line;
     },
   },
   created() {

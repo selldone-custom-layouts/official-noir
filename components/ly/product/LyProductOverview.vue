@@ -234,7 +234,10 @@ export default {
       return n ? t("ly.pd.reviewsN", { one: "{n} review", other: "{n} reviews" }, { n }) : t("ly.pd.noReviews", "No reviews yet");
     },
     lines() {
-      return deliveryLines(this.shop || this.$shop);
+      const all = deliveryLines(this.shop || this.$shop);
+      /* Noir: a service is never delivered, so only the way to pay shows, in the Layout's words */
+      if (this.$product?.type !== "SERVICE") return all;
+      return all.filter((l) => l.key === "pay").map((l) => ({ ...l, line: t("nr.pd.payLine", "Nothing is charged online: you pay once the work is planned with you.") }));
     },
     enabledVariants() {
       return this.product_variants.filter((v) => v.enable !== false && v.enable !== 0);

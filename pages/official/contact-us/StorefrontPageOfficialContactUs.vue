@@ -55,7 +55,9 @@
         </header>
         <div class="ct-g">
           <div class="ct-map">
-            <div class="ct-mbox"><ly-map :line="street" :location="f.location" :title="name" /></div>
+            <!-- Noir: the studio photo (skin slot "contact") when the shop has no map point; else the map -->
+            <div v-if="!f.location && contactPhoto" class="ct-mbox nr-ctph"><img :src="contactPhoto" alt="" loading="lazy" /></div>
+            <div v-else class="ct-mbox"><ly-map :line="street" :location="f.location" :title="name" /></div>
             <p v-if="street" class="ct-cap">
               <ly-icon name="pin" /><span
                 ><b><bdi>{{ street }}</bdi></b
@@ -129,6 +131,7 @@ import LyIcon from "@app-storefront/components/ly/LyIcon.vue";
 import LyArt from "@app-storefront/components/ly/LyArt.vue";
 import LyPt from "@app-storefront/components/ly/ui/LyPt.vue";
 import LyMap from "@app-storefront/components/ly/read/LyMap.vue";
+import { slotPhoto } from "@app-storefront/components/ly/ly-photos";
 import { openLine as openWords, shopFacts } from "@app-storefront/components/ly/ly";
 import { cityLine, ownText, shopName, shopProfile, streetOf } from "@app-storefront/components/ly/read/rd";
 import { t } from "@app-storefront/components/kalio/i18n/kalio-i18n";
@@ -175,15 +178,13 @@ export default {
     lede() {
       return t("ly.rd.ctLede", "Come to the counter, call, or write — the bakery answers every message.");
     },
+    contactPhoto() {
+      return slotPhoto("contact");
+    },
     topics() {
       const f = this.f;
-      const out: string[] = [];
-      if (f.courier) out.push(f.courier.windows.length ? t("ly.rd.qWindows", "Delivery windows") : t("ly.rd.qDelivery", "Delivery"));
-      else if (f.shipping) out.push(t("ly.rd.qShipping", "Shipping"));
-      if (f.pickup) out.push(t("ly.rd.qPickup", "Pickup at the counter"));
-      out.push(f.gateway?.cod ? t("ly.rd.qCod", "Cash on delivery") : t("ly.rd.qPay", "Payment"));
-      out.push(t("ly.rd.qAllergens", "Allergens"));
-      return out;
+      /* Noir: a studio's questions (no delivery, pickup or allergens) */
+      return [t("nr.ct.qOrdering", "Ordering"), f.gateway?.cod ? t("ly.rd.qCod", "Cash on delivery") : t("ly.rd.qPay", "Payment"), t("nr.ct.qProjects", "Projects"), t("nr.ct.qSupport", "Support")];
     },
     faqTo() {
       return this.$router.hasRoute("ShopFAQ") ? { name: "ShopFAQ" } : { name: window.$storefront.routes.SHOP_CONTACT_US };

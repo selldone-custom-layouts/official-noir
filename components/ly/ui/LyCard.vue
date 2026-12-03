@@ -34,7 +34,7 @@
         <router-link :to="to">{{ product.title }}</router-link>
       </h3>
       <p class="pc-u">
-        {{ t("ly.card.per", "Per {unit}", { unit }) }}<template v-if="low">{{ " · " }}<span class="low">{{ t("ly.card.onlyLeft", "only {n} left", { n: product.quantity }) }}</span></template>
+        {{ t("ly.card.per", "Per {unit}", { unit }) }}<template v-if="eta">{{ " · " }}<span class="eta">{{ eta }}</span></template><template v-if="low">{{ " · " }}<span class="low">{{ t("ly.card.onlyLeft", "only {n} left", { n: product.quantity }) }}</span></template>
       </p>
       <p class="pc-ly">
         <span class="now money">{{ money(pv.now) }}</span><template v-if="pv.was">{{ " " }}<s class="was money">{{ money(pv.was) }}</s></template
@@ -48,7 +48,7 @@
 <script>
 import LyIcon from "../LyIcon.vue";
 import LyAdd from "../LyAdd.vue";
-import { catOf, catTitle, money, openQuick, priceView, productImage, productTo, unitOf } from "../ly";
+import { catOf, catTitle, money, openQuick, priceView, productImage, productTo, specValue, unitOf } from "../ly";
 import { dropSrcset, productSrcset } from "../../kalio/kalio-catalog";
 import { currentCurrency } from "../../region-switcher/region";
 import { fitInCircle } from "../../bakini/fit-in-circle";
@@ -88,6 +88,10 @@ export default {
     low() {
       const q = Number(this.product.quantity);
       return q > 0 && q <= 5;
+    },
+    /* Noir: the service's delivery time from its own spec ("2 weeks"), when it has one */
+    eta() {
+      return specValue(this.product, "Delivery time");
     },
     catName() {
       return catTitle(catOf(this.product.category_id));
