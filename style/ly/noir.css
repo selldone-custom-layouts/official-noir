@@ -917,7 +917,7 @@ html.ly-dark .pc:not(.ly-skel):is(.ly, .ly *) > .pc-plate .pc-off {
 }
 @media (max-width: 1100px) {
   .lst:is(.ly, .ly *) .grid {
-    --ly-cols: 3;
+    --ly-cols: 2;
   }
 }
 @media (max-width: 979px) {
@@ -967,5 +967,21 @@ html.ly-dark .pd-main:is(.ly, .ly *) {
     font-size: 13px;
     letter-spacing: 0;
     text-transform: none;
+  }
+}
+
+/* journal grids: no short last row (tablet probe). Three across: a count of 3n+2 lets the first post span two,
+   3n+1 lets it span the row; two across (761–979 px): an odd count lets the first post span the row. */
+@media (min-width: 980px) {
+  .bgrid:is(.ly, .ly *):has(> :last-child:nth-child(3n + 2)) > :first-child {
+    grid-column: span 2;
+  }
+  .bgrid:is(.ly, .ly *):has(> :last-child:nth-child(3n + 4)) > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 761px) and (max-width: 979px) {
+  .bgrid:is(.ly, .ly *):not(:has(> :nth-child(3):last-child)):has(> :last-child:nth-child(2n + 1)) > :first-child {
+    grid-column: 1 / -1;
   }
 }
