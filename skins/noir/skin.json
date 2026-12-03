@@ -1,0 +1,211 @@
+{
+  "$schema": "../../skin.schema.json",
+  "name": "noir",
+  "package": "webino-noir",
+  "title": "Noir Studio",
+  "description": "A dark, technical Layout for a studio that sells its services as products: a web, design or software agency. A smoked-glass header with a lime diamond mark beside the shop's name, the menu, the region switcher, search, account, the cart and a Start a project pill. The home sets a big headline on a faded engineering grid with a soft glow, then the shop's capabilities as numbered rows (one per category, with its services as tags and the starting price), the services as dark cards, selected work from the shop's case-study posts, a studio photo band, a four-step process, the stack read from the services' own Tech stack specs, the journal and a large call to action. Service cards are dark panels with a square studio photo, the category in mono capitals, the title, the delivery time and the price. The service page puts the title over the grid with the packages as selectable tiers, the specs as a mono table and related services. Listings, journal, About, Contact, FAQ and legal pages in the same dress; a cart drawer and checkout that never ask for a delivery way when every line is a service. One colour family from the chosen accent (Lime on near-black by default; Violet, Cyan, Orange, Ice or any colour), dark with a light mode, Space Grotesk with JetBrains Mono labels, 14 px panels, 8 px inner boxes, pill buttons. Live data only, honest empty states.",
+  "summary": "A dark, technical agency storefront: capabilities as numbered rows, services as dark cards, case studies from the journal, packages as tiers, Space Grotesk with JetBrains Mono labels on a faded grid, lime on near-black with a light mode.",
+  "tagline": "A dark, technical storefront for studios that sell their services.",
+  "kind": "Services · single shop",
+  "tags": [
+    "services",
+    "agency",
+    "web-development",
+    "single-vendor",
+    "dark",
+    "light"
+  ],
+  "shop": {
+    "name": "Webino",
+    "id": 16211,
+    "xapi": "webino-qIxL08p0",
+    "domain": "agency.selldone.shop",
+    "currency": "USD",
+    "country": "US",
+    "language": "en"
+  },
+  "github": {
+    "org": "selldone-custom-layouts",
+    "repo": "official-noir",
+    "topics": [
+      "selldone",
+      "selldone-layout",
+      "storefront",
+      "vue",
+      "agency",
+      "services"
+    ]
+  },
+  "dev": {
+    "port": 9312
+  },
+  "checks": {
+    "product": "",
+    "product2": "",
+    "category": "",
+    "search": "design",
+    "article": "/blog",
+    "compare": "",
+    "i18nIgnore": "Cash on delivery",
+    "phoneMenu": 979
+  },
+  "palettes": {
+    "brand": "lime",
+    "mode": "dark",
+    "list": [
+      {
+        "id": "lime",
+        "name": "Lime",
+        "seed": "#c6ff3d"
+      },
+      {
+        "id": "violet",
+        "name": "Violet",
+        "seed": "#7c5cff"
+      },
+      {
+        "id": "cyan",
+        "name": "Cyan",
+        "seed": "#3dd6ff"
+      },
+      {
+        "id": "orange",
+        "name": "Orange",
+        "seed": "#ff8a3d"
+      },
+      {
+        "id": "ice",
+        "name": "Ice",
+        "seed": "#dfe3ea"
+      }
+    ],
+    "showcaseShops": [
+      {
+        "id": 16211,
+        "name": "webino-qIxL08p0"
+      }
+    ]
+  },
+  "fonts": {
+    "display": {
+      "family": "Space Grotesk",
+      "google": "Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600",
+      "stack": "\"Space Grotesk\", \"Noto Sans Arabic\", system-ui, -apple-system, \"Segoe UI\", sans-serif"
+    },
+    "text": {
+      "family": "Space Grotesk",
+      "google": "Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600",
+      "stack": "\"Space Grotesk\", \"Noto Sans Arabic\", system-ui, -apple-system, \"Segoe UI\", sans-serif"
+    },
+    "headingWeight": 600
+  },
+  "shape": {
+    "panel": 14,
+    "inner": 8
+  },
+  "wordmark": {
+    "case": "asis",
+    "italic": false,
+    "dot": false,
+    "sub": "none",
+    "font": "display",
+    "weight": 700,
+    "tracking": "-.02em",
+    "size": 20
+  },
+  "basket": {
+    "one": "cart",
+    "many": "carts"
+  },
+  "home": [
+    {
+      "section": "hero",
+      "variant": "split"
+    },
+    {
+      "section": "journal",
+      "variant": "photo",
+      "band": true
+    }
+  ],
+  "photos": {
+    "band": {
+      "size": [
+        2400,
+        1100
+      ],
+      "art": "none",
+      "note": "the studio band on the home; lower edge dark for the caption"
+    },
+    "studio": {
+      "size": [
+        2400,
+        1000
+      ],
+      "art": "none",
+      "note": "the About band"
+    },
+    "contact": {
+      "size": [
+        1200,
+        900
+      ],
+      "art": "none",
+      "note": "beside the contact details"
+    },
+    "empty": {
+      "size": [
+        1200,
+        900
+      ],
+      "art": "none",
+      "note": "empty states (cart, no results)"
+    },
+    "work-1": {
+      "size": [
+        1200,
+        900
+      ],
+      "art": "none",
+      "note": "a case study without its own cover"
+    },
+    "work-2": {
+      "size": [
+        1200,
+        900
+      ],
+      "art": "none"
+    },
+    "work-3": {
+      "size": [
+        1200,
+        900
+      ],
+      "art": "none"
+    },
+    "work-4": {
+      "size": [
+        1200,
+        900
+      ],
+      "art": "none"
+    },
+    "collections": {
+      "size": [
+        1200,
+        900
+      ],
+      "pattern": "col-<slug of the collection title>"
+    }
+  },
+  "loading": {
+    "art": "none"
+  },
+  "splash": {
+    "art": "none"
+  },
+  "words": {
+    "en": {}
+  },
+  "status": "draft"
+}

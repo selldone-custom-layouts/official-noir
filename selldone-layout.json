@@ -1,0 +1,29 @@
+{
+  "name": "Noir Studio",
+  "shop": "Webino",
+  "kind": "Services · single shop",
+  "summary": "A dark, technical agency storefront: capabilities as numbered rows, services as dark cards, case studies from the journal, packages as tiers, Space Grotesk with JetBrains Mono labels on a faded grid, lime on near-black with a light mode.",
+  "live": "https://agency.selldone.shop",
+  "cover": "docs/screenshots/cover.jpg",
+  "screenshots": [
+    "docs/screenshots/desktop-home.jpg",
+    "docs/screenshots/desktop-category.jpg",
+    "docs/screenshots/desktop-product.jpg",
+    "docs/screenshots/desktop-cart.jpg",
+    "docs/screenshots/phone-home.jpg",
+    "docs/screenshots/phone-category.jpg",
+    "docs/screenshots/phone-product.jpg",
+    "docs/screenshots/phone-cart.jpg"
+  ],
+  "tags": [
+    "services",
+    "agency",
+    "web-development",
+    "single-vendor",
+    "dark",
+    "light"
+  ],
+  "package": "webino-noir",
+  "base": "selldone/storefront",
+  "status": "draft"
+}
