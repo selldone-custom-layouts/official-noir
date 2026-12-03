@@ -1,7 +1,7 @@
 {
   "deploy_server": "https://layouts.selldone.com",
   "deploy_path": "",
-  "package": "webino-noir",
+  "package": "webino-noir-studio",
   "name": "Noir Studio",
   "version": "1.0.0",
   "storefront": true,

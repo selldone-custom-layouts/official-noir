@@ -2,7 +2,7 @@
 export const SKIN = {
   "name": "noir",
   "title": "Noir Studio",
-  "package": "webino-noir",
+  "package": "webino-noir-studio",
   "storage": {
     "theme": "noir-theme",
     "splash": "noir-splash",

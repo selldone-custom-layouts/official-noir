@@ -23,7 +23,7 @@
     "dark",
     "light"
   ],
-  "package": "webino-noir",
+  "package": "webino-noir-studio",
   "base": "selldone/storefront",
   "status": "draft"
 }
