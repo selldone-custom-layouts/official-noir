@@ -21,8 +21,9 @@
       <ly-art name="cupcake" wrap="ab-a1" />
       <div class="wrap ab-g">
         <div class="ab-tx">
-          <p class="eyebrow">{{ t("ly.rd.whoWeAre", "Who we are") }}</p>
-          <h2 id="ab-h" class="h2">{{ own ? t("ly.rd.aboutT", "About {shop}", { shop: name }) : t("ly.rd.aboutH", "Made to be chosen one at a time") }}</h2>
+          <!-- Noir: the shop's own About opens with its own first heading; the page title already says "About <shop>" -->
+          <p :id="own ? 'ab-h' : undefined" class="eyebrow">{{ t("ly.rd.whoWeAre", "Who we are") }}</p>
+          <h2 v-if="!own" id="ab-h" class="h2">{{ t("ly.rd.aboutH", "Made to be chosen one at a time") }}</h2>
           <ly-sample-tag v-if="!own" />
           <div v-if="own" class="art-body ly-own" v-html="ownHtml"></div>
           <template v-else>

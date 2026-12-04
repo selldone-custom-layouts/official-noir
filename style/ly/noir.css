@@ -1959,3 +1959,24 @@ html.nr-has-pay .v-application__wrap {
   font-family: var(--ly-sans);
   font-variant-numeric: normal;
 }
+
+/* ── About (1.0.12): beside a long story the photo starts at the story's first heading and stays in view while the
+   story scrolls; on tablets and phones it sits above the text at full width ── */
+@media (min-width: 980px) {
+  .ab-g:is(.ly, .ly *) {
+    align-items: start;
+  }
+  .ab-g:is(.ly, .ly *) > .ab-ph {
+    align-self: start;
+    position: sticky;
+    top: calc(var(--ly-hdr-h) + 24px);
+    margin-top: 34px; /* the eyebrow's line: the photo's top meets the first heading */
+  }
+}
+@media (max-width: 979px) {
+  .ab-g:is(.ly, .ly *) > .ab-ph {
+    order: -1;
+    width: 100%;
+    position: relative; /* the photo inside is placed against it */
+  }
+}
