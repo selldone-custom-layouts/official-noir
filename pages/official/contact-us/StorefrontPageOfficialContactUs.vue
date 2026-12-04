@@ -65,7 +65,7 @@
               >
             </p>
           </div>
-          <form ref="ctForm" class="ct-f" novalidate @change="readFields" @submit.prevent="send">
+          <form ref="ctForm" class="ct-f" novalidate @change="readFields" @input="readFields" @submit.prevent="send">
             <div v-if="own" class="art-body ly-own" v-html="ownHtml"></div>
             <template v-if="!sent">
               <div class="g2">
