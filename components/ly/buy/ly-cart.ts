@@ -101,10 +101,13 @@ export default {
     pr_steps(this: any) {
       const icons: Record<string, string> = { bag: "bag", details: "user", delivery: "bike", payment: "cash" };
       /* Noir: a services cart is never delivered; its address step (when the shop asks for one) reads "Address" */
+      /* Noir: a cart with nothing to deliver (no address asked) has no delivery step: its third step is Billing */
+      const noShip = !this.has_delivery;
       return this.nx_steps.map((s: any) => ({
         ...s,
-        icon: this.isService && s.key === "delivery" ? "pin" : icons[s.key],
-        label: this.isService && s.key === "delivery" ? t("nr.co.address", "Address") : s.label,
+        icon: s.key === "delivery" ? (noShip ? "user" : this.isService ? "pin" : icons[s.key]) : icons[s.key],
+        label: s.key === "delivery" ? (noShip ? t("nr.co.billing", "Billing") : this.isService ? t("nr.co.address", "Address") : s.label) : s.label,
+        anchor: s.key === "delivery" && noShip ? "co-billing" : s.anchor,
         state: s.state === "todo" ? "next" : s.state,
       }));
     },

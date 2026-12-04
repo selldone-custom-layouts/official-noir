@@ -321,13 +321,13 @@
                 <div :aria-label="t('ly.co.billingAria', 'Billing address')" class="bills" role="radiogroup">
                   <label class="bill"
                     ><input :checked="!nx_billing_custom" class="rdo" name="ly-bill" type="radio" value="same" @change="nx_set_billing(false)" /><span
-                      ><b>{{ t("ly.co.same", "Same as delivery") }}</b
-                      ><small>{{ nx_is_pickup ? t("ly.co.sameReceiver", "Use the receiver details") : t("ly.co.sameAddress", "Use the delivery address on the receipt") }}</small></span
+                      ><b>{{ has_delivery ? t("ly.co.same", "Same as delivery") : t("nr.co.noBill", "Just the receipt") }}</b
+                      ><small>{{ !has_delivery ? t("nr.co.noBillP", "Your email is enough for the receipt") : nx_is_pickup ? t("ly.co.sameReceiver", "Use the receiver details") : t("ly.co.sameAddress", "Use the delivery address on the receipt") }}</small></span
                     ></label
                   >
                   <label class="bill"
                     ><input :checked="nx_billing_custom" class="rdo" name="ly-bill" type="radio" value="diff" @change="nx_set_billing(true)" /><span
-                      ><b>{{ t("ly.co.other", "Different billing address") }}</b><small>{{ t("ly.co.otherP", "Add another name and address") }}</small></span
+                      ><b>{{ has_delivery ? t("ly.co.other", "Different billing address") : t("nr.co.addBill", "Add billing details") }}</b><small>{{ has_delivery ? t("ly.co.otherP", "Add another name and address") : t("nr.co.addBillP", "A name, company and address for the invoice") }}</small></span
                     ></label
                   >
                 </div>

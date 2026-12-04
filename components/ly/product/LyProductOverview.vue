@@ -176,7 +176,7 @@ import BakiniDealClock from "../../bakini/BakiniDealClock.vue";
 import LyIcon from "../LyIcon.vue";
 import LyIcLine from "../ui/LyIcLine.vue";
 import LyPdAdd from "./LyPdAdd.vue";
-import { catOf, catTitle, catTo, ly, money, priceView, unitOf } from "../ly";
+import { catOf, catTitle, catTo, ly, money, priceView, shopFacts, unitOf } from "../ly";
 import { deliveryLines, galleryOf, isEnglish, plural } from "./pd";
 import { colourName, dealEnd, moneyOf, swatchBg, variantDimension } from "../../bakini/bakini";
 import { currentCurrency } from "../../region-switcher/region";
@@ -237,7 +237,13 @@ export default {
       const all = deliveryLines(this.shop || this.$shop);
       /* Noir: a service is never delivered, so only the way to pay shows, in the Layout's words */
       if (this.$product?.type !== "SERVICE") return all;
-      return all.filter((l) => l.key === "pay").map((l) => ({ ...l, line: t("nr.pd.payLine", "Nothing is charged online: you pay once the work is planned with you.") }));
+      const g = shopFacts(this.shop || this.$shop).gateway;
+      const line = g?.transfer
+        ? t("nr.pd.payTransfer", "Place the order, then pay by bank transfer with the details on your order page. No card needed.")
+        : g?.cod
+          ? t("nr.pd.payLine", "Nothing is charged online: you pay once the work is planned with you.")
+          : "";
+      return all.filter((l) => l.key === "pay").map((l) => ({ ...l, line: line || l.line }));
     },
     enabledVariants() {
       return this.product_variants.filter((v) => v.enable !== false && v.enable !== 0);

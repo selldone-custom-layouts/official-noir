@@ -282,7 +282,7 @@
       "ly.home.numCols.other": "disciplines",
       "ly.home.numOffEvery": "off every service",
       "ly.home.offEvery": "{off}% off every service",
-      "ly.home.payCourier": "Pay after kickoff",
+      "ly.home.payCourier": "Bank transfer",
       "ly.home.shopAll": "Every service",
       "ly.home.tagline": "Design and engineering for the web",
       "ly.home.toMarquee": "Scroll to the disciplines",
@@ -357,7 +357,7 @@
       "bakini.n.rd.tFresh": "Each service is delivered as described on its page. Contact {shop} before ordering if you have a special requirement.",
       "bakini.n.rd.tOrders": "An order is a request to buy services at the prices shown at checkout. The studio confirms each order on the order page and contacts you to plan the work.",
       "ly.pay.cod": "Pay after kickoff",
-      "ly.rd.qCod": "Pay after kickoff",
+      "ly.rd.qCod": "Payment",
       "ly.add.soldOut": "Fully booked",
       "ly.card.soldOut": "Fully booked",
       "ly.pd.soldOut": "Fully booked",
@@ -371,7 +371,9 @@
       "ly.rd.hours": "Hours",
       "ly.co.same": "Same as above",
       "ly.co.sameAddress": "Use the address above on the receipt",
-      "ly.co.serviceAddress": "Your address"
+      "ly.co.serviceAddress": "Your address",
+      "ly.pay.transfer": "Bank transfer",
+      "ly.hdr.searchPh": "Search {examples}…"
     }
   },
   "status": "draft"

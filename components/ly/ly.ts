@@ -249,7 +249,15 @@ export function wayIconOf(type: string): string {
     name in every language), else the gateway's own name. */
 export function payName(g: any): string {
   if (!g) return "";
-  return g.cod ? t("ly.pay.cod", "Cash on delivery") : g.name || "";
+  if (g.cod) return t("ly.pay.cod", "Cash on delivery");
+  /* a direct bank transfer (Selldone's "Money transfer", code dir_<currency>), in the Layout's words */
+  if (g.transfer || isTransfer(g)) return t("ly.pay.transfer", "Bank transfer");
+  return g.name || "";
+}
+
+/** Selldone's direct bank transfer gateway ("Money transfer", code dir_usd, dir_eur…). */
+export function isTransfer(g: any): boolean {
+  return !!g && (/^dir(_|$)/i.test(String(g.code || "")) || /^dir(ect)?$/i.test(String(g.type || "")) || /money transfer|bank transfer/i.test(String(g.name || "")));
 }
 
 export function deliveryWays(shop: any): DeliveryWay[] {
@@ -305,7 +313,7 @@ export interface ShopFacts {
   pickup: DeliveryWay | null;
   pickupPoint: any;
   pickupNote: string;
-  gateway: { name: string; description: string; cod: boolean } | null;
+  gateway: { name: string; description: string; cod: boolean; transfer?: boolean } | null;
   gateways: any[];
 }
 
@@ -342,7 +350,7 @@ export function shopFacts(shop: any): ShopFacts {
     pickup,
     pickupPoint: point,
     pickupNote: note,
-    gateway: g ? { name: g.name || "", description: g.description || "", cod: !!(g.cod || g.type === "cod") } : null,
+    gateway: g ? { name: g.name || "", description: g.description || "", cod: !!(g.cod || g.type === "cod"), transfer: isTransfer(g) } : null,
     gateways: gws,
   };
 }
