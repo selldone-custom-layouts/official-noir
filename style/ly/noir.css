@@ -1977,6 +1977,17 @@ html.nr-has-pay .v-application__wrap {
   .ab-g:is(.ly, .ly *) > .ab-ph {
     order: -1;
     width: 100%;
-    position: relative; /* the photo inside is placed against it */
+    position: relative; /* the photo inside is placed against it; never sticky here */
+    top: auto;
+    margin-top: 0;
+    aspect-ratio: 16 / 10;
+    height: auto;
+    max-height: 55vh;
+    align-self: start;
+  }
+}
+@media (max-width: 979px) {
+  .ab-g:is(.ly, .ly *) > .ab-ph img {
+    object-fit: cover;
   }
 }
