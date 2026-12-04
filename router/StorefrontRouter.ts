@@ -1073,7 +1073,47 @@ const router = createRouter({
   history: createWebHistory(SHOP_PREFIX_ADDRESS /*process.env.BASE_URL*/),
 
   routes: routes as RouteRecordRaw[],
+
+  /* Noir (the owner, 4 Dec 2026): a new page starts at its top; back/forward return to where the visitor was;
+     a #hash goes to its anchor; a change on the same page (filters, sort, a tab) keeps the place. Home → All
+     services is the same path with a listing query, so it counts as a new page, and so does a new search. */
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition;
+    if (to.hash) return { el: to.hash, top: 80 };
+    if (to.path === from.path) {
+      const bare = (q: any) => !q || !Object.keys(q).length;
+      const newPage = bare(from.query) !== bare(to.query) || (to.query?.search ?? null) !== (from.query?.search ?? null);
+      if (!newPage) return false;
+    }
+    return { top: 0, left: 0 };
+  },
 });
+
+/* the browser must not restore an old position by itself (it raced the router on async pages) */
+if (typeof history !== "undefined" && "scrollRestoration" in history) history.scrollRestoration = "manual";
+
+/* async pages grow after the router has scrolled: on a new page, hold the top until its content is in */
+let nrPopped = false;
+if (typeof window !== "undefined") window.addEventListener("popstate", () => (nrPopped = true));
+router.afterEach((to, from) => {
+  const popped = nrPopped;
+  nrPopped = false;
+  if (popped || !from.name || to.hash || to.fullPath === from.fullPath) return;
+  if (to.path === from.path) return;
+  const until = Date.now() + 1200;
+  const hold = () => {
+    if (window.scrollY > 0 && !(window as any).__nrUserScrolled) window.scrollTo(0, 0);
+    if (Date.now() < until) requestAnimationFrame(hold);
+  };
+  (window as any).__nrUserScrolled = false;
+  requestAnimationFrame(hold);
+});
+if (typeof window !== "undefined") {
+  const mark = () => ((window as any).__nrUserScrolled = true);
+  window.addEventListener("wheel", mark, { passive: true });
+  window.addEventListener("touchmove", mark, { passive: true });
+  window.addEventListener("keydown", mark, { passive: true });
+}
 
 router.beforeEach((to, from, next) => {
   if (to.matched.some((record) => record.meta.requiresAuth)) {

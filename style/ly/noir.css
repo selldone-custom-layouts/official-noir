@@ -1415,3 +1415,39 @@ html.ly-dark {
   justify-content: center;
   text-align: center;
 }
+
+/* ── a photo beside the title keeps the text's frame (the owner, 4 Dec 2026): it ends at the container's right
+   inset, the same as the text's left, rounded on every corner; never bled off one side ── */
+.pt-ph:is(.ly, .ly *) {
+  inset-inline-start: calc(max(0px, (100cqw - var(--ly-wrap)) / 2) + min(100cqw, var(--ly-wrap)) * 0.52);
+  inset-inline-end: calc(max(0px, (100cqw - var(--ly-wrap)) / 2) + var(--ly-gut));
+  border-radius: var(--ly-r-pn) !important;
+}
+
+/* ── Selldone's boxed choices (Business / Personal in Billing, and every smart select): the outer box clips its
+   rows, rows and dividers from the family, no corner half-moons, dark and light ── */
+.s--smart-select .rounded-card {
+  overflow: hidden !important;
+  border-radius: var(--ly-r-in) !important;
+  background: var(--ly-surface) !important;
+  border-color: var(--ly-line) !important;
+}
+.s--smart-select .rounded-card > div,
+.s--smart-select :is(.bg-white, .bg-dark) {
+  background: var(--ly-surface) !important;
+  color: var(--ly-ink) !important;
+  border-radius: 0 !important;
+}
+.s--smart-select .rounded-card > div + div {
+  border-top: 1px solid var(--ly-line) !important;
+}
+.s--smart-select .row-hover:hover {
+  background: var(--ly-plate) !important;
+}
+.s--smart-select :is(.text-muted, small, .small) {
+  color: var(--ly-muted) !important;
+}
+/* any other Selldone rounded box on the cart, checkout, order and account pages clips what is inside it */
+.ly :is(.rounded-card, .widget, .v-card, .v-expansion-panels, .v-list.rounded, .v-table) {
+  overflow: hidden;
+}
