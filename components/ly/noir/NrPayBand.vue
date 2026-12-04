@@ -86,7 +86,24 @@ export default {
   created() {
     this.unwatch = watchClock();
   },
+  mounted() {
+    /* arriving straight from the checkout, Selldone's list may not hold this order's open payment yet (a fresh load
+       does): when the order is unpaid and nothing matches, read the list once more from the shop */
+    this.reread = setTimeout(() => {
+      if (this.x || this.paid || this.reread === null) return;
+      const open = this.pending.length || this.basket?.status === "Reserved" || this.basket?.status === "Open";
+      if (!open && !this.basket?.payment) return;
+      window.$storefront?.shop
+        ?.fetchShop?.()
+        .then((r) => {
+          if (Array.isArray(r?.pending_transactions)) this.$store.commit("setPendingTransactions", r.pending_transactions);
+        })
+        .catch(() => {});
+    }, 1500);
+  },
   beforeUnmount() {
+    clearTimeout(this.reread);
+    this.reread = null;
     this.unwatch?.();
   },
   methods: {

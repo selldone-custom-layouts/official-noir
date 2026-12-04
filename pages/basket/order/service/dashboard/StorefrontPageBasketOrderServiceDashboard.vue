@@ -164,15 +164,14 @@ export default {
   created() {},
   mounted() {
     this.placeBand();
-    /* Selldone's widget draws itself after the order arrives: look for its title a few times */
-    let n = 0;
-    this.bandTimer = setInterval(() => {
-      this.placeBand();
-      if (++n > 40) clearInterval(this.bandTimer);
-    }, 250);
+    /* Selldone's Payment box draws itself after the order arrives, and may draw itself again (a refresh after the
+       payment): watch this page and put the band back whenever its slot is not in the box */
+    this.bandObserver = new MutationObserver(() => this.placeBand());
+    const root = this.$el?.nodeType === 1 ? this.$el : this.$el?.parentElement;
+    if (root) this.bandObserver.observe(root, { childList: true, subtree: true });
   },
   beforeUnmount() {
-    clearInterval(this.bandTimer);
+    this.bandObserver?.disconnect();
   },
   updated() {
     this.placeBand();
@@ -182,8 +181,9 @@ export default {
     /* a slot for the band right under the Payment box's title (Selldone's own widget, not patched) */
     placeBand() {
       let w = this.$refs.payw?.$el;
-      if (!w || w.nodeType !== 1) w = w?.nextElementSibling?.classList?.contains("widget") ? w.nextElementSibling : this.$el?.querySelector?.(".widget.border-top");
+      if (!w || w.nodeType !== 1) w = w?.nextElementSibling?.classList?.contains("widget") ? w.nextElementSibling : (this.$el?.nodeType === 1 ? this.$el : this.$el?.parentElement)?.querySelector?.(".widget.border-top");
       if (!w || !w.querySelector) return;
+      if (this.payTarget && this.payTarget.isConnected && w.contains(this.payTarget)) return;
       let slot = w.querySelector(":scope > .nr-band-slot");
       if (!slot) {
         if (!w.querySelector(":scope > h2")) return;
