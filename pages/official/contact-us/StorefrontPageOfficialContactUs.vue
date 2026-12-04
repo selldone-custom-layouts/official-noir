@@ -65,7 +65,7 @@
               >
             </p>
           </div>
-          <form class="ct-f" novalidate @submit.prevent="send">
+          <form ref="ctForm" class="ct-f" novalidate @change="readFields" @submit.prevent="send">
             <div v-if="own" class="art-body ly-own" v-html="ownHtml"></div>
             <template v-if="!sent">
               <div class="g2">
@@ -150,6 +150,16 @@ export default {
     failed: "",
   }),
 
+  watch: {
+    /* a field's message goes as soon as the field is right */
+    form: {
+      deep: true,
+      handler() {
+        for (const k of ["name", "email", "message"]) if (this.errs[k] && this.valid(k)) this.errs[k] = "";
+      },
+    },
+  },
+
   computed: {
     shop() {
       return this.$store.getters.getShop;
@@ -219,7 +229,26 @@ export default {
         return day.slice(0, 3);
       }
     },
+    /* Chrome's autofill shows a name and an email before the page hears of them (v-model stays "" until the first
+       click or key): read every named field from the page itself before checking and sending. */
+    readFields() {
+      const el = this.$refs.ctForm as HTMLElement | undefined;
+      if (!el) return;
+      for (const key of ["name", "email", "message"]) {
+        const input = el.querySelector(`[name="${key}"]`) as HTMLInputElement | HTMLTextAreaElement | null;
+        if (!input) continue;
+        const v = key === "message" ? input.value : String(input.value || "").trim();
+        if (v !== (this.form as any)[key]) (this.form as any)[key] = v;
+      }
+    },
+    valid(key: string): boolean {
+      const f = this.form;
+      if (key === "name") return f.name.length > 1;
+      if (key === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email);
+      return f.message.trim().length > 3;
+    },
     check() {
+      this.readFields();
       const f = this.form;
       this.errs = {
         name: f.name.length > 1 ? "" : t("ly.rd.errName", "Add your name"),

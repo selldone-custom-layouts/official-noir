@@ -441,7 +441,16 @@ export default {
       if (key === "billing") return this.nx_scroll_to("co-billing");
       return this.nx_scroll_to("co-f-" + key);
     },
+    /* Chrome's autofill shows the email and phone before the page hears of them: take them from the fields */
+    nx_read_fields(this: any) {
+      const root = this.$el?.querySelector ? this.$el : document;
+      const em = root.querySelector("#co-email") as HTMLInputElement | null;
+      if (em && !em.disabled && !this.user && em.value.trim() !== (this.guest_email || "")) this.nx_email = em.value;
+      const ph = root.querySelector("#co-phone") as HTMLInputElement | null;
+      if (ph && ph.value !== (this.nx_phone || "")) this.nx_phone = ph.value;
+    },
     nx_save_contact(this: any) {
+      this.nx_read_fields();
       this.nx_touched = { ...this.nx_touched, email: true, phone: true };
       if (!this.user && this.guest_email && !this.nx_email_ok) return;
       this.setBasketConfig();
@@ -488,6 +497,7 @@ export default {
     /* Place order: what is missing first (named, the first one focused),
        then Selldone's own Pay (the payment window). */
     nx_place(this: any) {
+      this.nx_read_fields();
       const miss = this.nx_missing;
       if (miss.length) {
         this.nx_tried = true;

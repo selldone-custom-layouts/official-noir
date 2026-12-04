@@ -200,6 +200,10 @@ export default {
   },
 
   watch: {
+    /* the message goes as soon as the email is right */
+    email(v) {
+      if (this.emailErr && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v || "")) this.emailErr = "";
+    },
     show(value) {
       this.$store.commit("setForceHideNavigation", value);
       lockPage(!!value);
@@ -265,6 +269,9 @@ export default {
       }
     },
     requestCode() {
+      /* an autofilled email reaches the page only after a click or key: read it from the field */
+      const field = this.$refs.email;
+      if (field && field.value.trim() !== (this.email || "")) this.email = field.value.trim();
       const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(this.email || "");
       this.emailErr = ok ? "" : this.email ? t("ly.lg.errEmailBad", "Add a valid email address") : t("ly.lg.errEmail", "Add your email");
       if (!ok) return this.$refs.email?.focus();
