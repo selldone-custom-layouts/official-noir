@@ -22,10 +22,10 @@
         <template v-else>{{ t("nr.pay.stillOpen", "Your {gateway} is still open", { gateway: (x && x.name) || "" }) }}</template>
         <em v-if="test" class="nr-test">{{ t("nr.pay.test", "TEST") }}</em>
       </b>
-      <span v-if="mode === 'fail' && x">{{ t("nr.pay.failP", "You can retry for") }} <span class="tm">{{ mmss(x.left) }}</span>.</span>
+      <span v-if="mode === 'fail' && x">{{ t("nr.pay.failP", "You can retry for") }} <span :class="['tm', { words: !isClock(x.left) }]">{{ mmss(x.left) }}</span>.</span>
       <span v-else-if="mode === 'proc'">{{ t("nr.pay.procB", "Your bank is moving it. The order updates by itself when it lands.") }}</span>
       <span v-else-if="mode === 'dead'">{{ t("nr.pay.deadB", "The time to finish it ran out. Choose another way to pay for this order.") }}</span>
-      <span v-else-if="x">{{ t("nr.pay.finish", "Finish it within") }} <span class="tm">{{ mmss(x.left) }}</span>{{ t("nr.pay.finishTail", ", or the order stays unpaid.") }}</span>
+      <span v-else-if="x">{{ t("nr.pay.finish", "Finish it within") }} <span :class="['tm', { words: !isClock(x.left) }]">{{ mmss(x.left) }}</span>{{ t("nr.pay.finishTail", ", or the order stays unpaid.") }}</span>
     </span>
     <span v-if="x && mode !== 'proc'" class="nr-band-btns">
       <template v-if="mode === 'fail'">
@@ -40,7 +40,7 @@
 </template>
 
 <script>
-import { brokenIcons, clock, gatewayIcon, mmss, openPayments, redirectStatus, watchClock } from "./pay-resume";
+import { brokenIcons, clock, isClock, spoken, gatewayIcon, mmss, openPayments, redirectStatus, watchClock } from "./pay-resume";
 import { t } from "../../kalio/i18n/kalio-i18n";
 
 export default {
@@ -78,6 +78,11 @@ export default {
       return this.x ? gatewayIcon(this.x.icon) : null;
     },
   },
+  watch: {
+    "x.left"(v) {
+      if (v > 0 && v < 3600) this.clock.fast = true;
+    },
+  },
   created() {
     this.unwatch = watchClock();
   },
@@ -87,6 +92,8 @@ export default {
   methods: {
     t,
     mmss,
+    isClock,
+    spoken,
     broke(x) {
       if (x && x.icon) brokenIcons.add(x.icon);
     },

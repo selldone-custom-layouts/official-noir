@@ -9,18 +9,27 @@
  */
 import { reactive } from "vue";
 import { DateConverter } from "@selldone/core-js/helper/date/DateConverter";
+import { t } from "../../kalio/i18n/kalio-i18n";
 
 export const WARN_SECONDS = 120;
 
-/** One clock for every pill, band and row (ticks while something is watching). */
-export const clock = reactive({ now: Date.now() });
+/** One clock for every pill, band and row (ticks while something is watching): every second while a payment has
+    under an hour left (fast), every 30 s otherwise. */
+export const clock = reactive({ now: Date.now(), fast: false });
+let lastTick = 0;
 let watchers = 0;
 let timer: any = null;
 export function watchClock(): () => void {
   watchers++;
   if (!timer) {
     clock.now = Date.now();
-    timer = setInterval(() => (clock.now = Date.now()), 1000);
+    timer = setInterval(() => {
+      const t = Date.now();
+      if (clock.fast || t - lastTick >= 30000) {
+        clock.now = t;
+        lastTick = t;
+      }
+    }, 1000);
   }
   return () => {
     watchers = Math.max(0, watchers - 1);
@@ -31,12 +40,27 @@ export function watchClock(): () => void {
   };
 }
 
-/** "07:05" (mm:ss); an hour or more: "47:59:31" (h:mm:ss), never "2879:31". */
+/** The time left as people read it: "1 d 16 h" (a day or more), "16 h 26 m" (an hour or more), else "07:05". */
 export function mmss(sec: number): string {
   const s = Math.max(0, Math.floor(sec));
   const p2 = (n: number) => String(n).padStart(2, "0");
-  if (s >= 3600) return Math.floor(s / 3600) + ":" + p2(Math.floor((s % 3600) / 60)) + ":" + p2(s % 60);
+  if (s >= 86400) return t("nr.pay.dh", "{d} d {h} h", { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600) });
+  if (s >= 3600) return t("nr.pay.hm", "{h} h {m} m", { h: Math.floor(s / 3600), m: Math.floor((s % 3600) / 60) });
   return p2(Math.floor(s / 60)) + ":" + p2(s % 60);
+}
+
+/** The same, said in words for a screen reader: "1 day 16 hours", "16 hours 26 minutes", "7 minutes 5 seconds". */
+export function spoken(sec: number): string {
+  const s = Math.max(0, Math.floor(sec));
+  const n = (k: string, one: string, other: string, v: number) => t(k, { one, other }, { n: v });
+  if (s >= 86400) return n("nr.pay.days", "{n} day", "{n} days", Math.floor(s / 86400)) + " " + n("nr.pay.hours", "{n} hour", "{n} hours", Math.floor((s % 86400) / 3600));
+  if (s >= 3600) return n("nr.pay.hours", "{n} hour", "{n} hours", Math.floor(s / 3600)) + " " + n("nr.pay.minutes", "{n} minute", "{n} minutes", Math.floor((s % 3600) / 60));
+  return n("nr.pay.minutes", "{n} minute", "{n} minutes", Math.floor(s / 60)) + " " + n("nr.pay.seconds", "{n} second", "{n} seconds", s % 60);
+}
+
+/** Whether a time is shown as a clock (mm:ss, the mono face) rather than in words. */
+export function isClock(sec: number): boolean {
+  return sec < 3600;
 }
 
 const toMs = (v: any): number => {

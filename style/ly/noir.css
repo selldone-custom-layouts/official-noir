@@ -1953,3 +1953,9 @@ html.nr-has-pay .v-application__wrap {
     flex: 1 1 0;
   }
 }
+/* a time in words ("1 d 16 h") reads in the text face; the clock (mm:ss) keeps the mono */
+.nr-pay .tm.words,
+.nr-pband .tm.words {
+  font-family: var(--ly-sans);
+  font-variant-numeric: normal;
+}

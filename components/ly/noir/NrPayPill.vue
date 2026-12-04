@@ -28,7 +28,7 @@
       <span :style="{ '--p': 1 }" aria-hidden="true" class="nr-ring"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" /></svg></span>
       <span class="nr-pp-tx">
         <span class="l1">{{ t("nr.pay.many", "{n} payments open", { n: items.length }) }}</span>
-        <span v-if="next" class="l2">{{ t("nr.pay.nextEnds", "Next ends in") }} <span class="tm">{{ mmss(next.left) }}</span></span>
+        <span v-if="next" class="l2">{{ t("nr.pay.nextEnds", "Next ends in") }} <span :class="['tm', { words: !isClock(next.left) }]">{{ mmss(next.left) }}</span></span>
       </span>
       <button :aria-controls="listId" :aria-expanded="listOpen ? 'true' : 'false'" :aria-label="listOpen ? t('nr.pay.closeList', 'Close the list') : t('nr.pay.openList', 'Show the open payments')" class="nr-pp-x" type="button" @click="listOpen = !listOpen">
         <svg :class="{ up: !listOpen }" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
@@ -38,9 +38,9 @@
     <!-- one -->
     <template v-else-if="one">
       <!-- folded: the ring and the time -->
-      <button v-if="folded" :aria-label="t('nr.pay.expand', 'Payment open, {time} left: show', { time: mmss(one.left) })" :class="['nr-pp', 'mini', one.state]" type="button" @click="setMin(one.id, false)">
+      <button v-if="folded" :aria-label="t('nr.pay.expand', 'Payment open, {time} left: show', { time: spoken(one.left) })" :class="['nr-pp', 'mini', one.state]" type="button" @click="setMin(one.id, false)">
         <span :style="{ '--p': one.p }" aria-hidden="true" class="nr-ring"><img v-if="icon(one)" :src="icon(one)" alt="" @error="broke(one)" /><svg v-else viewBox="0 0 24 24"><path :d="BANK" /></svg></span>
-        <span class="tm">{{ mmss(one.left) }}</span>
+        <span :class="['tm', { words: !isClock(one.left) }]">{{ mmss(one.left) }}</span>
       </button>
 
       <div v-else :aria-live="live" :class="['nr-pp', mode]" role="status">
@@ -56,15 +56,15 @@
             <template v-else-if="mode === 'proc'">{{ t("nr.pay.procT", "Payment processing") }}</template>
             <template v-else-if="mode === 'ok'">{{ t("nr.pay.okT", "Payment received") }}</template>
             <template v-else-if="mode === 'dead'">{{ t("nr.pay.deadT", "This payment has expired") }}</template>
-            <template v-else-if="mode === 'warn'">{{ t("nr.pay.warnT", "Almost out of time") }} · <span class="tm">{{ mmss(one.left) }}</span></template>
-            <template v-else>{{ t("nr.pay.openT", "Payment open") }}<span class="wide"> · <span class="tm">{{ mmss(one.left) }}</span> {{ t("nr.pay.left", "left") }}</span></template>
+            <template v-else-if="mode === 'warn'">{{ t("nr.pay.warnT", "Almost out of time") }} · <span :class="['tm', { words: !isClock(one.left) }]">{{ mmss(one.left) }}</span></template>
+            <template v-else>{{ t("nr.pay.openT", "Payment open") }}<span class="wide"> · <span :class="['tm', { words: !isClock(one.left) }]">{{ mmss(one.left) }}</span> {{ t("nr.pay.left", "left") }}</span></template>
             <em v-if="one.test" class="nr-test">{{ t("nr.pay.test", "TEST") }}</em>
           </span>
           <span class="l2">
             <!-- on a phone the time comes first on this line, so a long gateway name is what gets cut -->
-            <span v-if="mode === 'live'" class="narrow"><span class="tm">{{ mmss(one.left) }}</span> {{ t("nr.pay.left", "left") }} · </span>
+            <span v-if="mode === 'live'" class="narrow"><span :class="['tm', { words: !isClock(one.left) }]">{{ mmss(one.left) }}</span> {{ t("nr.pay.left", "left") }} · </span>
             <bdi data-shop-text>{{ one.name }}</bdi>
-            <template v-if="mode === 'fail'"> · <span class="tm">{{ mmss(one.left) }}</span> {{ t("nr.pay.leftRetry", "left to retry") }}</template>
+            <template v-if="mode === 'fail'"> · <span :class="['tm', { words: !isClock(one.left) }]">{{ mmss(one.left) }}</span> {{ t("nr.pay.leftRetry", "left to retry") }}</template>
             <template v-else-if="mode === 'proc'"> · {{ t("nr.pay.procP", "your bank is moving it") }}</template>
           </span>
         </span>
@@ -91,7 +91,7 @@
 </template>
 
 <script>
-import { brokenIcons, clock, dismiss, gatewayIcon, mmss, openPayments, payMem, redirectStatus, setMin, watchClock } from "./pay-resume";
+import { brokenIcons, clock, isClock, spoken, dismiss, gatewayIcon, mmss, openPayments, payMem, redirectStatus, setMin, watchClock } from "./pay-resume";
 import { t } from "../../kalio/i18n/kalio-i18n";
 
 const BANK = "M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18M12 3l9 5H3z";
@@ -141,8 +141,18 @@ export default {
     live() {
       return this.announced ? "off" : "polite";
     },
+    urgent() {
+      return this.items.some((x) => x.left > 0 && x.left < 3600) || !!this.okUntil;
+    },
   },
   watch: {
+    /* tick every second only while a payment has under an hour left */
+    urgent: {
+      immediate: true,
+      handler(on) {
+        this.clock.fast = !!on;
+      },
+    },
     shown: {
       immediate: true,
       handler(on) {
@@ -167,6 +177,8 @@ export default {
   methods: {
     t,
     mmss,
+    isClock,
+    spoken,
     broke(x) {
       if (x && x.icon) brokenIcons.add(x.icon);
     },
