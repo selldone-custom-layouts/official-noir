@@ -98,7 +98,7 @@
           </div>
           <p class="nr-lead sm">{{ t("nr.home.pkLead", "Every service is a package you can order now: scope, price and delivery time up front.") }}</p>
         </div>
-        <div class="ly nr-cards">
+        <div :data-n="picks.length" class="ly nr-cards">
           <ly-card v-for="p in picks" :key="p.id" :product="p" />
         </div>
       </div>
@@ -114,7 +114,7 @@
           </div>
           <router-link :to="blogTo" class="nr-btn">{{ t("nr.home.allJournal", "The journal") }} <span aria-hidden="true">→</span></router-link>
         </div>
-        <div class="nr-works">
+        <div :data-n="work.length" class="nr-works">
           <router-link v-for="(b, i) in work" :key="b.id" :to="postRoute(b)" class="nr-work">
             <span class="nr-thumb"><img :src="postImg(b) || workPhoto(i)" alt="" loading="lazy" /></span>
             <span class="nr-wmeta">
@@ -158,10 +158,10 @@
     </section>
 
     <!-- the stack, from the services' own specs -->
-    <section v-if="stack.length >= 3" aria-labelledby="nr-st" class="nr-sec">
+    <section v-if="stack.length >= 4" aria-labelledby="nr-st" class="nr-sec">
       <div class="wrap">
         <p id="nr-st" class="mono nr-k">( 05 ) — {{ t("nr.home.stK", "Stack") }}</p>
-        <ul class="nr-stack">
+        <ul :data-n="stack.length" class="nr-stack">
           <li v-for="s in stack" :key="s" data-shop-text>{{ s }}</li>
         </ul>
       </div>
@@ -177,7 +177,7 @@
           </div>
           <router-link :to="blogTo" class="nr-btn">{{ t("nr.home.allPosts", "All posts") }} <span aria-hidden="true">→</span></router-link>
         </div>
-        <div class="nr-posts">
+        <div :data-n="posts.length" class="nr-posts">
           <router-link v-for="(b, i) in posts" :key="b.id" :to="postRoute(b)" class="nr-post">
             <span class="nr-thumb"><img :src="postImg(b) || workPhoto(i + 1)" alt="" loading="lazy" /></span>
             <span class="mono">{{ fmtDate(b.created_at) }}</span>
@@ -253,7 +253,9 @@ export default {
       return this.products.slice(0, 16).map((p) => p.title);
     },
     picks() {
-      return mixed(bySells(this.products.filter((p) => Number(p.quantity) !== 0))).slice(0, 6);
+      const list = mixed(bySells(this.products.filter((p) => Number(p.quantity) !== 0)));
+      /* full rows only: six (3 × 2), four, else what there is (one to three fill one row) */
+      return list.slice(0, list.length >= 6 ? 6 : list.length >= 4 ? 4 : list.length);
     },
     stack() {
       const seen = new Map();
@@ -263,14 +265,19 @@ export default {
           if (k && k.length < 24 && !seen.has(k.toLowerCase())) seen.set(k.toLowerCase(), k);
         }
       }
-      return [...seen.values()].slice(0, 12);
+      const all = [...seen.values()];
+      const n = [12, 8, 6, 4].find((k) => all.length >= k) || 0;
+      return all.slice(0, n);
     },
     work() {
       return this.articles.filter((b) => CASE.test(String(b.title || "")) || CASE.test(String(b.category?.title || b.category_title || ""))).slice(0, 4);
     },
     posts() {
       const ids = new Set(this.work.map((b) => b.id));
-      return this.articles.filter((b) => !ids.has(b.id)).slice(0, 3);
+      /* the latest four that are not in Selected work; fewer than four: case studies fill the row (the owner's rule:
+         a row is built from the live count and never leaves a column empty) */
+      const rest = this.articles.filter((b) => !ids.has(b.id));
+      return rest.concat(this.articles.filter((b) => ids.has(b.id))).slice(0, 4);
     },
     band() {
       return slotPhoto("band");

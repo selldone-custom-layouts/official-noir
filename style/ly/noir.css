@@ -565,12 +565,6 @@
   .nr-cap h3 {
     font-size: 26px;
   }
-  .nr-posts {
-    grid-template-columns: 1fr 1fr;
-  }
-  .nr-posts > :nth-child(3) {
-    display: none;
-  }
   .nr-ctaband {
     padding: 100px 0;
   }
@@ -581,9 +575,6 @@
   .nr-posts,
   .nr-steps {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .nr-posts > :nth-child(3) {
-    display: flex;
   }
   .nr-work:nth-child(2n) {
     margin-top: 0;
@@ -1290,4 +1281,121 @@ html.ly-dark {
 }
 .pd-main:is(.ly, .ly *) .pc-off {
   z-index: 1;
+}
+
+/* ── rows from the live count (the owner's rule, 4 Dec 2026): never an empty column ──
+   1 = one wide feature card (photo beside the words), 2 = halves, 3 = thirds, 4 = quarters (2 × 2 on tablets) */
+.nr-posts[data-n="1"],
+.nr-works[data-n="1"],
+.nr-cards[data-n="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.nr-posts[data-n="2"],
+.nr-works[data-n="2"],
+.nr-cards[data-n="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.nr-posts[data-n="3"],
+.nr-works[data-n="3"],
+.nr-cards[data-n="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.nr-posts[data-n="4"],
+.nr-cards[data-n="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.nr-works[data-n="3"] .nr-work:nth-child(2n) {
+  margin-top: 0;
+}
+/* one post or one case study: the photo beside the words */
+.nr-posts[data-n="1"] .nr-post,
+.nr-works[data-n="1"] .nr-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 18px 40px;
+  align-items: center;
+}
+.nr-posts[data-n="1"] .nr-post .nr-thumb {
+  grid-row: span 2;
+}
+.nr-works[data-n="1"] .nr-wmeta {
+  margin-top: 0;
+}
+@media (max-width: 1100px) {
+  .nr-posts[data-n="4"],
+  .nr-cards[data-n="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .nr-posts[data-n="3"] > :nth-child(3) {
+    display: flex;
+  }
+}
+@media (max-width: 640px) {
+  .nr-posts[data-n],
+  .nr-works[data-n],
+  .nr-cards[data-n] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nr-posts[data-n="1"] .nr-post,
+  .nr-works[data-n="1"] .nr-work {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+/* related services: at most four (one row), the rest are in the category */
+.more:is(.ly, .ly *) .grid > :nth-child(n + 5) {
+  display: none;
+}
+.more:is(.ly, .ly *) .grid:has(> :nth-child(5)) {
+  --ly-cols: 4;
+}
+@media (max-width: 1100px) {
+  .more:is(.ly, .ly *) .grid:has(> :nth-child(4)) {
+    --ly-cols: 2;
+  }
+}
+
+/* the stack: a full grid only (12 = 6 × 2, 8 = 4 × 2, 6, 4) */
+.nr-stack[data-n="8"],
+.nr-stack[data-n="4"] {
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 1100px) {
+  .nr-stack[data-n="6"] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .nr-stack[data-n] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* a global .acc rule elsewhere makes it a grid: Noir's accent words stay inline */
+.nr .acc {
+  display: inline !important;
+}
+/* the region panel: both sections always titled (Language, Currency), with room between them */
+.ly .rgp .rs-chips__t:first-child {
+  display: block;
+}
+.ly .rgp .dd-h {
+  display: none;
+}
+.ly .rs-chips__t {
+  font: 500 11.5px/1.4 var(--nr-mono);
+  letter-spacing: 0.08em;
+}
+.ly .rs-chips__row {
+  margin-bottom: 16px;
+}
+.ly .rs-chip {
+  border-radius: 999px;
+  gap: 6px;
+}
+.ly .rs-chip small {
+  color: var(--ly-muted);
+  font-weight: 500;
 }
