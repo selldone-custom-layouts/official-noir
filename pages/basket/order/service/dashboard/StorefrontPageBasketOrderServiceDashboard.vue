@@ -54,7 +54,12 @@
     </v-toolbar>
     <v-container class="px-0">
       <!-- ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ Status ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ -->
-      <s-order-delivery-state v-if="basket" :basket="basket" />
+      <!-- Noir: a service's own steps (Received · Confirmed · In progress · Done) over Selldone's states, never delivery words -->
+      <ol v-if="basket" :aria-label="t('nr.od.steps', 'Order progress')" class="ly nr-osteps">
+        <li v-for="(s, i) in serviceSteps" :key="s.key" :class="{ done: i < stepAt, cur: i === stepAt }" :aria-current="i === stepAt ? 'step' : undefined">
+          <span class="n">{{ String(i + 1).padStart(2, "0") }}</span><b>{{ s.label }}</b>
+        </li>
+      </ol>
 
       <!-- ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ Chat ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ -->
 
@@ -68,10 +73,7 @@
         @request:refresh="$emit('request:refresh')"
       ></s-shop-customer-order-payment-widget>
 
-      <s-shop-customer-delivery-info-widget
-        v-if="basket"
-        :basket="basket"
-      ></s-shop-customer-delivery-info-widget>
+      <!-- Noir: no delivery or address panel on a service order -->
 
       <!-- ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ List > Items ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ -->
       <s-shop-basket-items-list
@@ -101,6 +103,7 @@ import SShopServiceTasks from "@selldone/components-vue/storefront/product/servi
 import SShopShareOrderButton from "@selldone/components-vue/storefront/order/share-order/SShopShareOrderButton.vue";
 import { ProductType } from "@selldone/core-js/enums/product/ProductType";
 import KalioOrderChat from "../../../../../components/kalio/order/KalioOrderChat.vue";
+import { t } from "../../../../../components/kalio/i18n/kalio-i18n";
 
 export default {
   name: "StorefrontPageBasketOrderServiceDashboard",
@@ -134,9 +137,22 @@ export default {
     shop() {
       return this.getShop();
     },
+    serviceSteps() {
+      return [
+        { key: "received", label: t("nr.od.received", "Received"), codes: ["CheckQueue"] },
+        { key: "confirmed", label: t("nr.od.confirmed", "Confirmed"), codes: ["OrderConfirm"] },
+        { key: "progress", label: t("nr.od.progress", "In progress"), codes: ["PreparingOrder"] },
+        { key: "done", label: t("nr.od.done", "Done"), codes: ["SentOrder", "ToCustomer"] },
+      ];
+    },
+    stepAt() {
+      if (this.basket?.status === "Canceled") return -1;
+      const at = this.serviceSteps.findIndex((s) => s.codes.includes(this.basket?.delivery_state));
+      return at < 0 ? 0 : at;
+    },
   },
   created() {},
-  methods: {},
+  methods: { t },
 };
 </script>
 

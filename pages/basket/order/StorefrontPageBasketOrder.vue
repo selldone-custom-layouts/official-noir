@@ -46,8 +46,9 @@
     <router-view v-else-if="isPhysical" :basket="basket" @request:refresh="fetchOrderInfo()" />
     <section v-else :aria-label="title" class="sec-s">
       <div class="wrap ly-od-other">
+        <!-- Noir: a service order draws its own steps (service/dashboard), never the delivery stepper -->
         <s-order-delivery-status-stepper
-          v-if="orders_states"
+          v-if="orders_states && basket.type !== 'SERVICE'"
           :has-subscription="isSubscription"
           :is-subscribed="isSubscription && basket.status === 'Payed'"
           :state="basket.delivery_state"

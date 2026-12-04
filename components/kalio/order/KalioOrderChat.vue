@@ -61,7 +61,7 @@
     </div>
 
     <div v-else class="k-chat__empty">
-      <p>{{ t("order.chat.empty", "No messages yet. Ask about the delivery, a swap, or anything else in this order.") }}</p>
+      <p>{{ service ? t("order.chat.emptyService", "No messages yet. Ask about kickoff, scope or anything else in this order.") : t("order.chat.empty", "No messages yet. Ask about the delivery, a swap, or anything else in this order.") }}</p>
       <div class="k-chat__starts">
         <button v-for="start in starters" :key="start" class="k-chat__start" type="button" @click="useStarter(start)">{{ start }}</button>
       </div>
@@ -96,10 +96,13 @@ import { BRAND } from "../kalio-brand";
 import { t } from "../i18n/kalio-i18n";
 
 /* A few common questions to start from, in the visitor's language. */
-function starters(pickup = false, cancelled = false) {
+function starters(pickup = false, cancelled = false, service = false) {
   /* Cancelled: nothing will arrive, so no delivery questions. */
   if (cancelled)
     return [t("order.chat.starter.why", "Why was it cancelled?"), t("order.chat.starter.again", "Can I order it again?")];
+  /* A service is never delivered: questions about the work (Noir, the owner's rule of 3 Dec 2026). */
+  if (service)
+    return [t("order.chat.starter.kickoff", "When do we kick off?"), t("order.chat.starter.scope", "Can I change the scope?"), t("order.chat.starter.call", "Can we book a call?")];
   /* Collected at the counter: questions about collecting it, not a door. */
   if (pickup)
     return [
@@ -138,7 +141,11 @@ export default {
 
   computed: {
     starters() {
-      return starters(this.basket?.delivery_info?.type === "Pickup", this.basket?.status === "Canceled");
+      return starters(this.basket?.delivery_info?.type === "Pickup", this.basket?.status === "Canceled", this.service);
+    },
+    /* a service order (no delivery) */
+    service() {
+      return this.basket?.type === "SERVICE";
     },
     messages() {
       return (this.basket?.chat || []).map((message, index) => ({
