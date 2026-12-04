@@ -51,6 +51,8 @@
   <div class="s--storefront-layout">
     <!-- The in-app splash, the domain loading frame's picture kept until the page is ready (first load of a session) -->
     <ly-splash></ly-splash>
+    <!-- Noir: the open payments' pill (Model A), in place of Selldone's orange circle -->
+    <nr-pay-pill v-if="$shop" />
     <!-- ▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆ Primary Header ▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆ -->
     <!-- This is the primary header at the top of the website, where you can display your site's name, logo, user avatar, and navigation menu. -->
 
@@ -189,6 +191,7 @@
 import LyHeader from "../components/ly/shell/LyHeader.vue";
 import LySplash from "../components/ly/shell/LySplash.vue";
 import LyFooter from "../components/ly/shell/LyFooter.vue";
+import NrPayPill from "../components/ly/noir/NrPayPill.vue";
 import SStorefrontTopMenu from "@selldone/components-vue/storefront/menu/header/SStorefrontTopMenu.vue";
 import SHeaderSection from "@selldone/components-vue/storefront/header/section/SHeaderSection.vue";
 import TemplateMixin from "@selldone/components-vue/mixin/template/TemplateMixin.ts";
@@ -224,6 +227,7 @@ export default {
     LyHeader,
     LySplash,
     LyFooter,
+    NrPayPill,
 
     SStorefrontListingCompareBar: defineAsyncComponent(
       () =>

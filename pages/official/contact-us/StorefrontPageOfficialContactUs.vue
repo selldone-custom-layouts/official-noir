@@ -241,7 +241,7 @@ export default {
           email: this.form.email,
           phone: this.USER?.()?.phone || null,
           message: this.form.message.trim(),
-          category: "Contact",
+          category: "Advisor", // Selldone accepts only Advisor, Financial or Technical (a free value answers 422)
           url: window.location.href,
         })
         .then(({ data }: any) => {

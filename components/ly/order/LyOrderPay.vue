@@ -12,6 +12,8 @@
     <p :class="['pay-big', 'ly-' + pay.tone]">
       <span>{{ bigWord }}</span><b class="money">{{ money(total) }}</b>
     </p>
+    <!-- Noir: the open payment's band (Model A) -->
+    <nr-pay-band :basket="basket" />
     <ul class="ils sm">
       <ly-ic-line :icon="lineIcon" :text="lineText" :title="pay.title" />
       <ly-ic-line v-for="card in basket.gift_cards || []" :key="card.number" :text="money(card.amount, card.currency)" :title="t('ly.od.giftCard', 'Gift card {number}', { number: lastFour(card.number) })" icon="gift" />
@@ -28,6 +30,7 @@
 import KalioOrderReceipt from "../../kalio/order/KalioOrderReceipt.vue";
 import LyIcon from "../LyIcon.vue";
 import LyIcLine from "../ui/LyIcLine.vue";
+import NrPayBand from "../noir/NrPayBand.vue";
 import { shopFacts } from "../ly";
 import { isPickupWay } from "../buy/ly-cart";
 import { money } from "../../region-switcher/region";
@@ -36,7 +39,7 @@ import { t } from "../../kalio/i18n/kalio-i18n";
 export default {
   name: "LyOrderPay",
   extends: KalioOrderReceipt,
-  components: { LyIcon, LyIcLine },
+  components: { LyIcon, LyIcLine, NrPayBand },
   inject: { $shop: { default: null } },
   computed: {
     pickup() {

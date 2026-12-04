@@ -67,7 +67,10 @@
 
       <!-- ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ Payment ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ -->
 
+      <!-- Noir: the open payment's band (Model A) sits inside Selldone's Payment box, under its title -->
+      <teleport v-if="payTarget" :to="payTarget"><nr-pay-band :basket="basket" /></teleport>
       <s-shop-customer-order-payment-widget
+        ref="payw"
         v-if="basket"
         :order="basket"
         @request:refresh="$emit('request:refresh')"
@@ -105,11 +108,13 @@ import SShopShareOrderButton from "@selldone/components-vue/storefront/order/sha
 import { ProductType } from "@selldone/core-js/enums/product/ProductType";
 import KalioOrderChat from "../../../../../components/kalio/order/KalioOrderChat.vue";
 import { t } from "../../../../../components/kalio/i18n/kalio-i18n";
+import NrPayBand from "../../../../../components/ly/noir/NrPayBand.vue";
 
 export default {
   name: "StorefrontPageBasketOrderServiceDashboard",
   components: {
     KalioOrderChat,
+    NrPayBand,
     SShopShareOrderButton,
     SShopServiceTasks,
 
@@ -132,6 +137,7 @@ export default {
       ProductType: ProductType,
 
       orderType: ProductType.SERVICE,
+      payTarget: null,
     };
   },
   computed: {
@@ -156,7 +162,41 @@ export default {
     },
   },
   created() {},
-  methods: { t },
+  mounted() {
+    this.placeBand();
+    /* Selldone's widget draws itself after the order arrives: look for its title a few times */
+    let n = 0;
+    this.bandTimer = setInterval(() => {
+      this.placeBand();
+      if (++n > 40) clearInterval(this.bandTimer);
+    }, 250);
+  },
+  beforeUnmount() {
+    clearInterval(this.bandTimer);
+  },
+  updated() {
+    this.placeBand();
+  },
+  methods: {
+    t,
+    /* a slot for the band right under the Payment box's title (Selldone's own widget, not patched) */
+    placeBand() {
+      let w = this.$refs.payw?.$el;
+      if (!w || w.nodeType !== 1) w = w?.nextElementSibling?.classList?.contains("widget") ? w.nextElementSibling : this.$el?.querySelector?.(".widget.border-top");
+      if (!w || !w.querySelector) return;
+      let slot = w.querySelector(":scope > .nr-band-slot");
+      if (!slot) {
+        if (!w.querySelector(":scope > h2")) return;
+        slot = document.createElement("div");
+        slot.className = "nr-band-slot";
+        const head = w.querySelector(":scope > h2");
+        const sub = head && head.nextElementSibling && head.nextElementSibling.classList.contains("v-list-subheader") ? head.nextElementSibling : head;
+        if (sub) sub.after(slot);
+        else w.prepend(slot);
+      }
+      if (this.payTarget !== slot) this.payTarget = slot;
+    },
+  },
 };
 </script>
 
