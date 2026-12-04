@@ -3,7 +3,7 @@
   "deploy_path": "",
   "package": "webino-noir-studio",
   "name": "Noir Studio",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "storefront": true,
   "backoffice": false,
   "description": "A dark, technical Layout for a studio that sells its services as products: a web, design or software agency. A smoked-glass header with a lime diamond mark beside the shop's name, the menu, the region switcher, search, account, the cart and a Start a project pill. The home sets a big headline on a faded engineering grid with a soft glow, then the shop's capabilities as numbered rows (one per category, with its services as tags and the starting price), the services as dark cards, selected work from the shop's case-study posts, a studio photo band, a four-step process, the stack read from the services' own Tech stack specs, the journal and a large call to action. Service cards are dark panels with a square studio photo, the category in mono capitals, the title, the delivery time and the price. The service page sets the studio photo beside the title, the price, the open slots, Add to cart and the way to pay, then the overview, the specs as a mono table, pros and the services often ordered with it. Listings, journal, About, Contact, FAQ and legal pages in the same dress; a cart drawer and checkout that never ask for a delivery way when every line is a service. One colour family from the chosen accent (Lime on near-black by default; Violet, Cyan, Orange, Ice or any colour), dark with a light mode, Space Grotesk with JetBrains Mono labels, 14 px panels, 8 px inner boxes, pill buttons. Live data only, honest empty states."
