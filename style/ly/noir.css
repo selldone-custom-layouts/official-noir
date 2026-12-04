@@ -1451,3 +1451,37 @@ html.ly-dark {
 .ly :is(.rounded-card, .widget, .v-card, .v-expansion-panels, .v-list.rounded, .v-table) {
   overflow: hidden;
 }
+
+/* ── Selldone's outlined fields: the field's own outline is the one focus ring (2 px accent, the field's radius);
+   the page's inset ring on the bare input drew a second, square box and crossed the floating label ── */
+.v-field :is(input, textarea, select):focus-visible,
+.v-field :is(input, textarea, select):focus {
+  box-shadow: none !important;
+  outline: none !important;
+}
+.v-field--variant-outlined.v-field--focused .v-field__outline {
+  --v-field-border-width: 2px;
+  color: var(--ly-act-text) !important;
+}
+/* the chosen row of a boxed choice: the family tint and one accent ring, no shadow or gradient */
+.s--smart-select .rounded-card > div:has(.circle-check) {
+  background: var(--ly-act-soft) !important;
+  box-shadow: inset 0 0 0 2px var(--ly-act-text) !important;
+}
+.s--smart-select .rounded-card > div:first-child {
+  border-start-start-radius: var(--ly-r-in) !important;
+  border-start-end-radius: var(--ly-r-in) !important;
+}
+.s--smart-select .rounded-card > div:last-child {
+  border-end-start-radius: var(--ly-r-in) !important;
+  border-end-end-radius: var(--ly-r-in) !important;
+}
+.s--smart-select :is(.avatar-gradient, .-gray) {
+  box-shadow: none !important;
+  background-image: none !important;
+}
+.s--smart-select .circle-check {
+  background: var(--ly-act) !important;
+  color: var(--ly-act-on) !important;
+  box-shadow: none !important;
+}
