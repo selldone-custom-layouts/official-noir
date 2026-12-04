@@ -294,7 +294,7 @@ export default {
       return { name: window.$storefront.routes.SHOP_CONTACT_US };
     },
     shopTo() {
-      return catalogueRoute({});
+      return catalogueRoute(); // All services (sort=newest opens the listing; an empty query is the home itself)
     },
     blogTo() {
       return journalRoute();

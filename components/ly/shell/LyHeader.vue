@@ -51,6 +51,12 @@
                 <div class="dd-main">
                 <p class="dd-h">{{ t("ly.hdr.collections", "The collections") }}</p>
                 <ul class="dd-list">
+                  <li>
+                    <router-link :to="allServicesTo" class="nr-ddall">
+                      <span class="dd-th"><ly-icon name="filter" /></span>
+                      <span class="dd-tx"><b>{{ t("nr.ls.allServices", "All services") }}</b></span>
+                    </router-link>
+                  </li>
                   <li v-for="c in cats" :key="c.id">
                     <router-link :to="catTo(c)">
                       <span class="dd-th"><img v-if="topImg(c)" :src="topImg(c)" alt="" loading="lazy" /></span>
@@ -180,6 +186,11 @@
           </div>
           <p class="pn-h">{{ t("ly.hdr.collections", "The collections") }}</p>
           <ul class="pn-list">
+            <li>
+              <router-link :to="allServicesTo">
+                <span class="th"><ly-icon name="filter" /></span><span>{{ t("nr.ls.allServices", "All services") }}</span><ly-icon cls="chev" name="right" />
+              </router-link>
+            </li>
             <li v-for="c in menuCats" :key="c.id">
               <router-link :to="catTo(c)">
                 <span class="th"><img v-if="topImg(c)" :src="topImg(c)" alt="" loading="lazy" /></span><span><bdi>{{ catTitle(c) }}</bdi></span><ly-icon cls="chev" name="right" />
@@ -447,6 +458,9 @@ export default {
     },
     dealsTo() {
       return dealsRoute();
+    },
+    allServicesTo() {
+      return catalogueRoute();
     },
     blogTo() {
       return journalRoute();

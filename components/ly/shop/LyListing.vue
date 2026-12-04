@@ -59,8 +59,14 @@
 
         <template v-else>
           <!-- A collection: every collection as a chip -->
-          <nav v-if="kind === 'category'" :aria-label="t('ly.ls.collections', 'Collections')" class="cchips">
+          <!-- Noir: the strip on a category and on All services, "All services" first (the owner, 4 Dec 2026) -->
+          <nav v-if="kind === 'category' || kind === 'all'" :aria-label="t('ly.ls.collections', 'Collections')" class="cchips">
             <ul>
+              <li>
+                <router-link :aria-current="kind === 'all' ? 'page' : undefined" :to="allServicesTo" class="cchip nr-allchip"
+                  ><span class="cc-pl"><ly-icon name="filter" /></span><span>{{ t("nr.ls.allServices", "All services") }}</span></router-link
+                >
+              </li>
               <li v-for="c in ly.cats" :key="c.id">
                 <router-link :aria-current="cat && c.id === cat.id ? 'page' : undefined" :to="catTo(c)" class="cchip"
                   ><span class="cc-pl"><img v-if="topImg(c)" :src="topImg(c)" alt="" loading="lazy" /></span><span><bdi>{{ catTitle(c) }}</bdi></span></router-link
@@ -82,7 +88,7 @@
           </router-link>
 
           <div :class="['lst', { 'has-fp': filters }]">
-            <div v-if="tabCats.length > 1" :aria-label="t('ly.ls.collections', 'Collections')" class="tabs" role="group">
+            <div v-if="tabCats.length > 1 && kind !== 'all'" :aria-label="t('ly.ls.collections', 'Collections')" class="tabs" role="group">
               <button :aria-pressed="tab === 'all' ? 'true' : 'false'" class="tab" type="button" @click="setTab('all')">{{ t("ly.ls.allTab", "All") }}</button>
               <button v-for="c in tabCats" :key="c.id" :aria-pressed="tab === c.id ? 'true' : 'false'" class="tab" type="button" @click="setTab(c.id)">
                 <bdi>{{ catTitle(c) }}</bdi>
@@ -219,7 +225,7 @@ import LyEmpty from "../ui/LyEmpty.vue";
 import LyCard from "../ui/LyCard.vue";
 import LyStrip from "./LyStrip.vue";
 import { bySells, catOf, catTitle, catTo, closeLayer, ly, fmtDate, inCat, layer, loadDm, money, priceView, productImage, productTo, specGroups, specValue, toggleLayer } from "../ly";
-import { percentOff } from "../../kalio/kalio-catalog";
+import { catalogueRoute, percentOff } from "../../kalio/kalio-catalog";
 import { journalPage, postRoute } from "../../kalio/pages/kalio-journal";
 import { currentCurrency, isRtl, regionState, signOf } from "../../region-switcher/region";
 import { breakable, fitInCircle } from "../../bakini/fit-in-circle";
@@ -296,7 +302,11 @@ export default {
       return "all";
     },
     filters() {
-      return this.kind === "category";
+      /* Noir: All services has the same filters and sort as a category */
+      return this.kind === "category" || this.kind === "all";
+    },
+    allServicesTo() {
+      return catalogueRoute();
     },
     cat() {
       return this.ly.cats.find((c) => c.name === this.categoryName) || null;
