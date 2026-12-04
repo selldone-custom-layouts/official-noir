@@ -61,10 +61,11 @@
             <em v-if="one.test" class="nr-test">{{ t("nr.pay.test", "TEST") }}</em>
           </span>
           <span class="l2">
+            <!-- on a phone the time comes first on this line, so a long gateway name is what gets cut -->
+            <span v-if="mode === 'live'" class="narrow"><span class="tm">{{ mmss(one.left) }}</span> {{ t("nr.pay.left", "left") }} · </span>
             <bdi data-shop-text>{{ one.name }}</bdi>
             <template v-if="mode === 'fail'"> · <span class="tm">{{ mmss(one.left) }}</span> {{ t("nr.pay.leftRetry", "left to retry") }}</template>
             <template v-else-if="mode === 'proc'"> · {{ t("nr.pay.procP", "your bank is moving it") }}</template>
-            <span v-else-if="mode === 'live'" class="narrow"> · <span class="tm">{{ mmss(one.left) }}</span> {{ t("nr.pay.left", "left") }}</span>
           </span>
         </span>
         <template v-if="mode === 'fail'">

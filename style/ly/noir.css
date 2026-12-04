@@ -1939,3 +1939,17 @@ html.nr-has-pay .v-application__wrap {
 .nr-pp-btn.ghost {
   color: var(--ly-ink) !important;
 }
+/* phones: a pill with two answers (not approved, expired) puts its buttons on a line of their own */
+@media (max-width: 640px) {
+  .nr-pp:is(.fail, .dead) {
+    flex-wrap: wrap;
+    border-radius: var(--ly-r-pn);
+    padding: 10px;
+  }
+  .nr-pp:is(.fail, .dead) .nr-pp-tx {
+    flex: 1 1 calc(100% - 100px);
+  }
+  .nr-pp:is(.fail, .dead) .nr-pp-btn {
+    flex: 1 1 0;
+  }
+}
