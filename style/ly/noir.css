@@ -1284,3 +1284,10 @@ html.ly-dark {
 .bt-i:is(.ly, .ly *):first-child .bt-c {
   display: none;
 }
+/* the service's studio photo fills its square (it is a photo, not a cut-out) */
+.pd-main:is(.ly, .ly *) {
+  padding: 0 !important;
+}
+.pd-main:is(.ly, .ly *) .pc-off {
+  z-index: 1;
+}
