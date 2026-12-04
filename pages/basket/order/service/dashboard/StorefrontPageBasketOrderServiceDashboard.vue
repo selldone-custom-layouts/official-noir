@@ -83,7 +83,8 @@
       />
 
       <!-- ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ Service > Tasks ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ -->
-      <s-shop-service-tasks :basket="basket" :items="basket.items">
+      <!-- Noir: only items Selldone can draw (a service with no outputs or preferences threw "reading 'tasks'" and blanked the page on a fresh load) -->
+      <s-shop-service-tasks v-if="taskItems.length" :basket="basket" :items="taskItems">
       </s-shop-service-tasks>
 
       <!-- ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ List > Return Requests ⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬⬬ -->
@@ -136,6 +137,9 @@ export default {
   computed: {
     shop() {
       return this.getShop();
+    },
+    taskItems() {
+      return (this.basket?.items || []).filter((it) => it && it.preferences && (it.service_item || it.product?.outputs));
     },
     serviceSteps() {
       return [

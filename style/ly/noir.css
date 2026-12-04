@@ -1041,3 +1041,69 @@ html.ly-dark .pd-main:is(.ly, .ly *) {
     border-bottom: 1px solid var(--ly-line);
   }
 }
+
+/* ── the inherited Bakini/Kalio tokens (order page cards, the messages box, Selldone's own widgets that read them)
+   follow Noir's family in both modes, never the base's ivory and brown ── */
+html:not(.ly-dark),
+html.ly-dark {
+  --bk-bg: var(--ly-bg);
+  --bk-bg-2: var(--ly-band);
+  --bk-s1: var(--ly-surface);
+  --bk-s2: var(--ly-plate);
+  --bk-s3: var(--ly-tint2);
+  --bk-ink: var(--ly-ink);
+  --bk-ink-2: var(--ly-ink);
+  --bk-mut: var(--ly-muted);
+  --bk-line: var(--ly-line);
+  --bk-line-2: var(--ly-line-2);
+  --bk-glass: color-mix(in srgb, var(--ly-bg) 86%, transparent);
+  --bk-plate: var(--ly-plate);
+  --bk-plate-2: var(--ly-band);
+}
+.k-ocard {
+  border-radius: var(--ly-r-pn) !important;
+}
+/* Selldone's own order widgets (payment, items, service tasks, returns) on the order page: family panels, not white */
+.ly-od-other :is(.widget, .v-card, .v-sheet, .v-table, .v-list, .v-expansion-panel) {
+  background: var(--ly-surface) !important;
+  color: var(--ly-ink) !important;
+  border-color: var(--ly-line) !important;
+  box-shadow: none !important;
+}
+.ly-od-other .widget {
+  border: 1px solid var(--ly-line) !important;
+  border-radius: var(--ly-r-pn) !important;
+}
+.ly-od-other .widget :is(h1, h2, h3, h4, td, th, p, span, small, b, .v-list-subheader, .v-list-item-title, .v-list-item-subtitle):not(.v-chip *):not(.v-btn *) {
+  color: inherit;
+}
+.ly-od-other .widget :is(table, thead, tbody, tr, th, td) {
+  background: transparent !important;
+  border-color: var(--ly-line) !important;
+}
+.ly-od-other .widget .v-icon:not(.v-chip .v-icon):not(.v-btn .v-icon) {
+  color: var(--ly-muted) !important;
+}
+.ly-od-other .widget :is(.text-muted, .op-0-7, .small, .text-subtitle-2) {
+  color: var(--ly-muted) !important;
+}
+.ly-od-other .widget :is(.bg-light, .filepond--panel-root) {
+  background: var(--ly-plate) !important;
+  color: var(--ly-ink) !important;
+}
+.ly-od-other .widget :is(.filepond--drop-label, .filepond--drop-label label) {
+  color: var(--ly-ink) !important;
+}
+.ly-od-other .widget .filepond--root {
+  max-width: 100%;
+}
+@media (max-width: 600px) {
+  .ly-od-other .widget table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+.ly-od-other .widget [class*="filepond--panel"] {
+  background-color: var(--ly-plate) !important;
+}
