@@ -1107,3 +1107,180 @@ html.ly-dark {
 .ly-od-other .widget [class*="filepond--panel"] {
   background-color: var(--ly-plate) !important;
 }
+
+/* ▆▆▆▆▆▆▆▆▆▆ 1.0.4: the service page, the owner's review of 4 Dec 2026 ▆▆▆▆▆▆▆▆▆▆ */
+/* 1. the buy column: the service at a glance under the way to pay, and the column sticks beside the photo */
+@media (min-width: 980px) {
+  .pd-buy:is(.ly, .ly *) {
+    position: sticky;
+    top: calc(var(--ly-hdr-h) + 24px);
+    align-self: start;
+  }
+}
+.nr-glance:is(.ly, .ly *) {
+  margin: 22px 0 0;
+  border-top: 1px solid var(--ly-line);
+}
+.nr-glance:is(.ly, .ly *) > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.8fr) minmax(0, 1.4fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ly-line);
+}
+.nr-glance:is(.ly, .ly *) dt {
+  font: 500 11.5px/1.5 var(--nr-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ly-muted);
+  padding-top: 2px;
+}
+.nr-glance:is(.ly, .ly *) dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ly-ink);
+}
+
+/* 3 + 4 + 5. one centred 760 px column for the lead, the pros and the article, on the tabs' axis, one type scale */
+.pd-tabs:is(.ly, .ly *) .tp {
+  max-width: 760px;
+}
+.pd-desc:is(.ly, .ly *),
+.pd-desc.ly-solo:is(.ly, .ly *) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.pd-desc:is(.ly, .ly *) :is(.pd-lead, .pd-sub, .pros) {
+  grid-column: 1;
+  grid-row: auto;
+}
+.pd-lead:is(.ly, .ly *),
+.pd-desc.ly-solo:is(.ly, .ly *) .pd-lead {
+  font: 400 19px/1.55 var(--ly-sans);
+  color: var(--ly-ink);
+  max-width: none;
+  text-align: start;
+  margin: 0;
+}
+.pd-desc:is(.ly, .ly *) .pd-sub {
+  margin-top: 14px;
+}
+.pros:is(.ly, .ly *) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--ly-line);
+}
+.pros:is(.ly, .ly *) li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ly-line);
+}
+.pros:is(.ly, .ly *) b {
+  font-size: 16px;
+}
+.pros:is(.ly, .ly *) p {
+  font-size: 15px;
+  color: var(--ly-muted);
+}
+.ly .ly-pd-article {
+  max-width: none;
+  margin: 40px 0 0;
+  color: var(--ly-ink);
+  font-size: 16px;
+  line-height: 1.75;
+}
+.ly .ly-pd-article :is(h2, h3) {
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  font-weight: var(--ly-h-weight);
+}
+.ly .ly-pd-article p {
+  color: var(--ly-ink);
+  opacity: 0.9;
+}
+/* 2. the article's lists keep their markers: dots and mono numbers in the accent */
+.ly .ly-pd-article :is(ul, ol) {
+  list-style: none;
+  margin: 0 0 1.2em;
+  padding: 0;
+}
+.ly .ly-pd-article ol {
+  counter-reset: nr-ol;
+}
+.ly .ly-pd-article :is(ul, ol) > li {
+  position: relative;
+  padding-inline-start: 34px;
+  margin: 0 0 8px;
+}
+.ly .ly-pd-article ul > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 8px;
+  top: 0.72em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ly-act-text);
+}
+.ly .ly-pd-article ol > li {
+  counter-increment: nr-ol;
+}
+.ly .ly-pd-article ol > li::before {
+  content: counter(nr-ol, decimal-leading-zero);
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.2em;
+  font: 500 12px/1.6 var(--nr-mono);
+  color: var(--ly-act-text);
+}
+
+/* 7. "More <category>": the row fills its width for one to three cards; equal heights; two full title lines */
+.more:is(.ly, .ly *) .grid:has(> :nth-child(3):last-child) {
+  --ly-cols: 3;
+}
+.more:is(.ly, .ly *) .grid:has(> :nth-child(2):last-child) {
+  --ly-cols: 2;
+}
+.more:is(.ly, .ly *) .grid:has(> :nth-child(1):last-child) {
+  --ly-cols: 1;
+  max-width: 360px;
+  margin-inline: auto;
+}
+.more:is(.ly, .ly *) .grid:has(> :nth-child(4):last-child) {
+  --ly-cols: 4;
+}
+.more:is(.ly, .ly *) .grid {
+  align-items: stretch;
+}
+.pc-t:is(.ly, .ly *) {
+  min-height: 2.4em;
+}
+.pc-t:is(.ly, .ly *) a {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (max-width: 979px) {
+  .more:is(.ly, .ly *) .grid:has(> :nth-child(3):last-child) {
+    --ly-cols: 3;
+  }
+}
+@media (max-width: 640px) {
+  .more:is(.ly, .ly *) .grid:has(> :nth-child(3):last-child),
+  .more:is(.ly, .ly *) .grid:has(> :nth-child(1):last-child) {
+    --ly-cols: 1;
+  }
+}
+
+/* 8. "Often ordered together": equal cards; the service you are on is always in, so it has no tick of its own */
+.bt-s:is(.ly, .ly *) ul {
+  align-items: stretch;
+}
+.bt-i:is(.ly, .ly *) {
+  height: 100%;
+}
+.bt-i:is(.ly, .ly *):first-child .bt-c {
+  display: none;
+}

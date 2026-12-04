@@ -127,10 +127,11 @@ export default {
       return specGroups(this.product);
     },
     tabs() {
+      /* Noir: no Reviews tab until the service has a review (the owner, 4 Dec 2026) */
       return [
         { k: "desc", label: t("ly.pd.tabDesc", "Description") },
         { k: "info", label: t("ly.pd.tabInfo", "Additional information") },
-        { k: "rev", label: t("ly.pd.tabRev", "Reviews ({n})", { n: Number(this.product.rate_count) || 0 }) },
+        ...(this.rated ? [{ k: "rev", label: t("ly.pd.tabRev", "Reviews ({n})", { n: Number(this.product.rate_count) || 0 }) }] : []),
       ];
     },
     /* The lead: the finish, "Sold as one <unit>, and good with <pairing>",

@@ -13,12 +13,10 @@
         <img
           :loading="eager ? 'eager' : 'lazy'"
           :src="img"
-          :srcset="srcset"
           alt=""
           decoding="async"
           draggable="false"
           height="640"
-          sizes="(max-width: 760px) 40vw, 200px"
           width="640"
           @error="dropSrcset"
         />

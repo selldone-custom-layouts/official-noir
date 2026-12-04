@@ -21,7 +21,8 @@ export function galleryOf(product: any, variant: any = null): { src: string; thu
     const src = window.CDN.GET_SHOP_IMAGE_PATH(path);
     if (!src || seen.has(src)) return;
     seen.add(src);
-    out.push({ src, thumb: window.CDN.GET_SHOP_IMAGE_PATH(path, 128) || src, alt: alt || product.title || "" });
+    /* Noir: the full photo for the thumbnails too (the CDN's 128 px one looked soft on 2x screens) */
+    out.push({ src, thumb: src, alt: alt || product.title || "" });
   };
   if (variant?.image) put(variant.image);
   put(product.icon);

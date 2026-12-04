@@ -47,8 +47,9 @@
         <router-link v-if="cat" :to="catTo(cat)" class="eyebrow pd-cat"><bdi>{{ catName }}</bdi></router-link>
         <h1 class="pd-h">{{ $product.title }}</h1>
         <p class="pd-u">
-          {{ t("ly.card.per", "Per {unit}", { unit }) }} ·
-          <a class="pd-rv" href="#tabs" @click.prevent="goReviews">{{ reviewsWord }}</a>
+          {{ t("ly.card.per", "Per {unit}", { unit }) }}<template v-if="Number($product.rate_count) > 0">
+            · <a class="pd-rv" href="#tabs" @click.prevent="goReviews">{{ reviewsWord }}</a></template
+          >
         </p>
 
         <div v-if="isSubscription" class="opts ly-sd-sub">
@@ -144,6 +145,14 @@
         <ul v-if="lines.length" class="ils">
           <ly-ic-line v-for="l in lines" :key="l.key" :icon="l.icon" :text="l.line" :title="l.title" />
         </ul>
+
+        <!-- Noir: the service at a glance, from its own spec (fills the column beside the photo) -->
+        <dl v-if="glance.length" class="nr-glance">
+          <div v-for="r in glance" :key="r[0]">
+            <dt>{{ r[0] }}</dt>
+            <dd data-shop-text>{{ r[1] }}</dd>
+          </div>
+        </dl>
       </div>
     </div>
 
@@ -176,7 +185,7 @@ import BakiniDealClock from "../../bakini/BakiniDealClock.vue";
 import LyIcon from "../LyIcon.vue";
 import LyIcLine from "../ui/LyIcLine.vue";
 import LyPdAdd from "./LyPdAdd.vue";
-import { catOf, catTitle, catTo, ly, money, priceView, shopFacts, unitOf } from "../ly";
+import { catOf, catTitle, catTo, ly, money, priceView, shopFacts, specGroups, unitOf } from "../ly";
 import { deliveryLines, galleryOf, isEnglish, plural } from "./pd";
 import { colourName, dealEnd, moneyOf, swatchBg, variantDimension } from "../../bakini/bakini";
 import { currentCurrency } from "../../region-switcher/region";
@@ -232,6 +241,10 @@ export default {
     reviewsWord() {
       const n = Number(this.$product.rate_count) || 0;
       return n ? t("ly.pd.reviewsN", { one: "{n} review", other: "{n} reviews" }, { n }) : t("ly.pd.noReviews", "No reviews yet");
+    },
+    glance() {
+      const rows = specGroups(this.$product).flatMap((g) => g.rows);
+      return rows.filter((r) => String(r[1]).length <= 90).slice(0, 6);
     },
     lines() {
       const all = deliveryLines(this.shop || this.$shop);
