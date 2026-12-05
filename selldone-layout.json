@@ -25,5 +25,5 @@
   ],
   "package": "webino-noir-studio",
   "base": "selldone/storefront",
-  "status": "draft"
+  "status": "live"
 }
