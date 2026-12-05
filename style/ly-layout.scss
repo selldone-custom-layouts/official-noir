@@ -1589,3 +1589,15 @@ html.ly-dark .ly .ly-map__img {
 .ly .ph.has-photo > .ph-img {
   z-index: -1;
 }
+
+/* A cart line on a phone: the line total shares the third column with the remove button. That column was 44px
+   (the button), so Space Grotesk's wider figures ran past the card's right edge. The column now takes the wider
+   of the two, the button stays at the end. */
+@media (max-width: 760px) {
+  .ly .crl .cr {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+  }
+  .ly .cr .cr-rm {
+    justify-self: end;
+  }
+}

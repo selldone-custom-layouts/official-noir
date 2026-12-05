@@ -41,3 +41,4 @@
 
 | Version | Date | Layout | Deploy | What |
 | --- | --- | --- | --- | --- |
+| 1.0.14 | 5 Dec 2026 | 61 | 933 (js_match, css_match) | phone cart: the line total no longer runs past the card (the third column takes the wider of the total and the remove button); pinned on agency.selldone.shop (1296), official catalog entry 28 now 1.0.14 |
